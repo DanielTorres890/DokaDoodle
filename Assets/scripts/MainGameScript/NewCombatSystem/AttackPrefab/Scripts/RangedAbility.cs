@@ -40,6 +40,7 @@ public class RangedAbility : AbilityBase
         }
         
         pierceCounter++;
+
     }
     /*public void OnTriggerEnter(Collider other)
     {

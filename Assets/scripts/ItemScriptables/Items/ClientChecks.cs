@@ -25,6 +25,7 @@ public class ClientChecks : NetworkBehaviour
     public DialogueScript displayText;
     public GameObject mainMenuButtons;
     public GameObject cameraControlDisplay;
+    public GameObject inventoryVisuals;
     public TileInfoDisplay tileInfoDisplay;
     
 
@@ -340,7 +341,8 @@ public class ClientChecks : NetworkBehaviour
         bool usableInWorld = NetworkData.Instance.playerInventories[player][inventoryNum].database.GetItem[itemId].overworldItem;
 
         if(!(usableInBattle || usableInWorld)) { return; }
-        display.gameObject.SetActive(false);
+        
+        inventoryVisuals.SetActive(false);
         confirmButtons.SetActive(true);
 
         if (!usableInBattle)
@@ -373,7 +375,8 @@ public class ClientChecks : NetworkBehaviour
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
     private void ReturnToInvRpc()
     {
-        display.gameObject.SetActive(true);
+        inventoryVisuals.SetActive(true);
+        
         confirmButtons.SetActive(false);
     }
 
@@ -395,8 +398,8 @@ public class ClientChecks : NetworkBehaviour
 
         
 
-        display.gameObject.SetActive(false);
         
+        inventoryVisuals.SetActive(false);
 
         displayText.lines.Add(thisItem.useText);
         StartCoroutine(usedItem());
@@ -412,7 +415,7 @@ public class ClientChecks : NetworkBehaviour
         displayText.lines.Clear();
 
         
-        display.gameObject.SetActive(false);
+        inventoryVisuals.SetActive(false);
         display.transform.parent.gameObject.SetActive(false);
 
         displayText.lines.Add(NetworkData.Instance.playerInventories[player][inventoryNum].database.GetItem[itemId].useText);

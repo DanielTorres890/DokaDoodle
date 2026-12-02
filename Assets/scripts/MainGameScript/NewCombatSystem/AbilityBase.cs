@@ -46,7 +46,11 @@ public abstract class AbilityBase : NetworkBehaviour
         if (!IsServer) { return; }
         NewCombatManager.instance.onCombatEnd.AddListener(delegate { Destroy(gameObject); });
         if (attackInfo.parentToPlayer)
+        {
+            
             NetworkObject.TrySetParent(owner);
+        }
+            
 
     }
     public virtual void Update()
@@ -70,7 +74,7 @@ public abstract class AbilityBase : NetworkBehaviour
                 fx.transform.position = hitEntities[0].transform.position;
             }
         }
-        if (!stickInOpponent) { Destroy(gameObject); }
+        //if (!stickInOpponent) { Destroy(gameObject); }
 
 
     }

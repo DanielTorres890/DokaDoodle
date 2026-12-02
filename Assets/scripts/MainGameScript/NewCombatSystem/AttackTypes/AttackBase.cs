@@ -35,6 +35,7 @@ public abstract class AttackBase : ScriptableObject
 
     [Tooltip("What state should an attack enter after cast (like for dash attack you enter attacking so you can move) ")]
     public combatantStates stateToBe;
+    public combatantStates attackState = combatantStates.Attacking;
 
     public bool chargeable;
 

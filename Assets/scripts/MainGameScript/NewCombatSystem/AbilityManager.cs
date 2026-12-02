@@ -23,6 +23,7 @@ public class AbilityManager : NetworkBehaviour
 
     public EntityStats stats;
     public combatantStates combatantstate = combatantStates.Free;
+    
     public float stateDuration;
 
     public AttackBase currentAttack = null;
@@ -189,7 +190,7 @@ public class AbilityManager : NetworkBehaviour
         
         if (stateDuration <= 0 && combatantstate != combatantStates.Free) //time for state to progress
         {
-            if(combatantstate == combatantStates.Attacking) { combatantstate = combatantStates.Endlag; } //checking if the attack has active time IE dash attack
+            if(combatantstate == combatantStates.Attacking || combatantstate == combatantStates.AttackingFree) { combatantstate = combatantStates.Endlag; } //checking if the attack has active time IE dash attack
 
             else if (currentAttack != null && InStartUp())
             {
@@ -208,7 +209,7 @@ public class AbilityManager : NetworkBehaviour
                 PerformAttackRpc(GetCurrentAtkNum(), NetworkManager.Singleton.LocalTime.TimeAsFloat, gameObject.transform.position,spawnedAttack.transform.eulerAngles, rayer.origin,rayer.direction);
                 
                 stateDuration = currentAttack.attackDuration;
-                combatantstate = combatantStates.Attacking;
+                combatantstate = currentAttack.attackState;
                 if (stateDuration <= 0) //  i'd like to point out that i COULD do a list of states to progress through, then for loop through them but i dont see any usecase for that 
                 {
                     combatantstate = combatantStates.Endlag;
@@ -660,7 +661,7 @@ public class AbilityManager : NetworkBehaviour
     }
     public bool CanMove()
     {
-        return (combatantstate == combatantStates.Free || combatantstate == combatantStates.StartUpFree || combatantstate == combatantStates.Dashing || combatantstate == combatantStates.Attacking) && !stats.isDead;
+        return (combatantstate == combatantStates.Free || combatantstate == combatantStates.StartUpFree || combatantstate == combatantStates.Dashing || combatantstate == combatantStates.Attacking || combatantstate == combatantStates.AttackingFree) && !stats.isDead;
     }
     public bool InStartUp()
     {
@@ -676,7 +677,7 @@ public class AbilityManager : NetworkBehaviour
     }
     public bool CanWalk()
     {
-        return combatantstate == combatantStates.Free || combatantstate == combatantStates.StartUpFree;
+        return combatantstate == combatantStates.Free || combatantstate == combatantStates.StartUpFree || combatantstate == combatantStates.AttackingFree;
     }
    
     public void ChangeEnergy(float change)
@@ -742,6 +743,7 @@ public enum combatantStates
     Endlag,
     Dashing,
     Attacking,
+    AttackingFree,
     Free
 
 }

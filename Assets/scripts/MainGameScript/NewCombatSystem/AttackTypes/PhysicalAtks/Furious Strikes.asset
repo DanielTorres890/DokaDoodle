@@ -19,7 +19,7 @@ MonoBehaviour:
   endLag: 0.55
   startCooldown: 0
   cooldown: 12
-  lifespan: 3
+  lifespan: 4
   energyDrain: 1
   initialEnergyCost: 0
   maxChargeAtkBuff: 1.2
@@ -30,6 +30,7 @@ MonoBehaviour:
   dmgPotencyEffect: 2
   sizePotencyEffect: 2
   stateToBe: 0
+  attackState: 4
   chargeable: 0
   attackPrefab: {fileID: 2566779757777240371, guid: bb8ef4c0e7602c243a1240413e704080, type: 3}
   startUpPrefab: {fileID: 319089739322008515, guid: a1ba402a4fe4fb340ac61523e8e8f7b0, type: 3}
@@ -89,3 +90,4 @@ MonoBehaviour:
   individualAttackSound: {fileID: 8300000, guid: 51465924abc41df428febd7bbcd57111, type: 3}
   targetMode: 2
   pingpongCount: 2
+  parentToSpawner: 0

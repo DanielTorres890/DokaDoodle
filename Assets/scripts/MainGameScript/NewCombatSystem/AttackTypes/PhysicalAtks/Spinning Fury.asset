@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd2ed02f6724d90478468751439f3776, type: 3}
+  m_Name: Spinning Fury
+  m_EditorClassIdentifier: Assembly-CSharp::MultiBurst
+  description: 
+  attackName: Spinning Fury
+  startUp: 0.2
+  attackDuration: 2.1
+  endLag: 0.05
+  startCooldown: 0
+  cooldown: 12
+  lifespan: 4
+  energyDrain: 1
+  initialEnergyCost: 0
+  maxChargeAtkBuff: 1.2
+  maxChargeSizeBuff: 1.2
+  maxChargeSpeedBuff: 1.1
+  maxChargeDuration: 3
+  requiredPotency: 0
+  dmgPotencyEffect: 2
+  sizePotencyEffect: 2
+  stateToBe: 0
+  attackState: 5
+  chargeable: 0
+  attackPrefab: {fileID: 2566779757777240371, guid: 59cc0e02dfb875f4faa8fec9d0bbad77, type: 3}
+  startUpPrefab: {fileID: 319089739322008515, guid: a1ba402a4fe4fb340ac61523e8e8f7b0, type: 3}
+  weaponPrefab: {fileID: 0}
+  weaponPosition: {x: 0, y: 0, z: 0}
+  spawnFx: {fileID: 0}
+  offset: {x: 0, y: 0, z: 0}
+  ablitySize: {x: 10, y: 0.2, z: 10}
+  visualRoation: {x: 0, y: 0, z: 0}
+  lockRotation: 0
+  baseDamage: 3
+  multipliers:
+  - attribute: 2
+    mult: 0.4
+  defenseMult:
+  - attribute: 3
+    mult: 0.25
+  antiGuardMultipliers:
+  - attribute: 0
+    mult: 1
+  - attribute: 1
+    mult: 1
+  - attribute: 2
+    mult: 1
+  - attribute: 3
+    mult: 1
+  - attribute: 4
+    mult: 1
+  - attribute: 5
+    mult: 1
+  - attribute: 6
+    mult: 1
+  startUpAnimation: {fileID: 7400000, guid: d585247d598aae64691119972c0367bf, type: 2}
+  attackAnimation: {fileID: 7400000, guid: b818eee8706805b40abf62e82124cb7b, type: 2}
+  animationSpeed: 1
+  LevelRequirements: []
+  startUpNoise: {fileID: 0}
+  attackSound: {fileID: 0}
+  onHitSound: {fileID: 0}
+  onCritSound: {fileID: 8300000, guid: 949827e4494b58d40907bec26137830e, type: 3}
+  onHitEffects: []
+  targets:
+    serializedVersion: 2
+    m_Bits: 0
+  conditions: []
+  colorByWeapon: 1
+  parentToPlayer: 1
+  attacksPerBurst: 1
+  totalBursts: 7
+  startingRotationOffset: 0
+  individualAttack: {fileID: 2566779757777240371, guid: 84a2f44ab20caeb42b34d1f04dcb43a7, type: 3}
+  interval: 0.3
+  intervalRotation: 0
+  attackInfo: {fileID: 11400000, guid: 89b785014e977e045ac653f98281659c, type: 2}
+  attackOffset: {x: 0, y: 2, z: 0}
+  attackRadius: 0.5
+  individualAttackSound: {fileID: 8300000, guid: 51465924abc41df428febd7bbcd57111, type: 3}
+  targetMode: 2
+  pingpongCount: 2
+  parentToSpawner: 0
