@@ -84,6 +84,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 5125b4ef74737e64986e0b8a6d6fb2bb, type: 2}
+    - target: {fileID: 1596357972171728719, guid: 8b90b3697bdb0ed4fbdf64a3c36f36ca, type: 3}
+      propertyPath: m_Name
+      value: head
+      objectReference: {fileID: 0}
+    - target: {fileID: 5441347384018321203, guid: 8b90b3697bdb0ed4fbdf64a3c36f36ca, type: 3}
+      propertyPath: m_Name
+      value: face
+      objectReference: {fileID: 0}
     - target: {fileID: 6015976353237451935, guid: 8b90b3697bdb0ed4fbdf64a3c36f36ca, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -103,6 +111,10 @@ PrefabInstance:
     - target: {fileID: 8768855973896495488, guid: 8b90b3697bdb0ed4fbdf64a3c36f36ca, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9106887840742386302, guid: 8b90b3697bdb0ed4fbdf64a3c36f36ca, type: 3}
+      propertyPath: m_Name
+      value: Head
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -174,3 +186,5 @@ MonoBehaviour:
   idleFrequency: 10
   idleVariance: 3
   animationWeights: 640000000100000032000000
+  initialAnimation: 0
+  dontStackActions: 0

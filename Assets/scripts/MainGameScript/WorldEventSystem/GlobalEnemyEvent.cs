@@ -16,7 +16,6 @@ public class GlobalEnemyEvent : TimedWEvent
             if(WorldEventManager.Instance.globalEncounterTable[i].encounterId == PlayerCombatManager.Instance.EnemyEncounterDataBase.GetId[encounter.encounter])
             {
                 WorldEventManager.Instance.globalEncounterTable.RemoveAt(i);
-                break;
             }
         }
         base.OnDeactivate();

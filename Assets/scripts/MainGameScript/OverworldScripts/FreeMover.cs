@@ -132,9 +132,11 @@ public class FreeMover : NetworkBehaviour
         gameObject.SetActive(true);
         ClientChecks.Instance.mainMenuButtons.SetActive(false);
         ClientChecks.Instance.cameraControlDisplay.SetActive(true);
+        
         gameObject.transform.position = NetworkData.Instance.playerSticks[NetworkData.Instance.currentPlayer].transform.position;
 
         onBeginFree.Invoke();
+       
         playerCam.Follow = gameObject.transform;
 
         playerCam.GetComponent<CinemachineFollow>().FollowOffset += followOffset;

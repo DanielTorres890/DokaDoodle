@@ -628,7 +628,7 @@ public class NewCombatManager : NetworkBehaviour
             int myPartyMemberCount = 0;
             foreach(var member in cache.partyMembers)
             {
-                if(member.isDead) { continue; }
+                if(member.isDead || member.boardMovementState == PlayerFollowingStates.KnockedOut) { continue; }
                 if(member.allyOwner != player.playerNumber) { continue; }
                 myPartyMemberCount += 1;
             }
@@ -636,7 +636,7 @@ public class NewCombatManager : NetworkBehaviour
             
             foreach (var partyMember in cache.partyMembers)
             {
-                if (partyMember.isDead) { continue; }
+                if (partyMember.isDead || partyMember.boardMovementState == PlayerFollowingStates.KnockedOut) { continue; }
                 if (partyMember.allyOwner != player.playerNumber) { continue; }
 
                 int levelsGained = partyMember.gainXp(totalXpToGain / (myPartyMemberCount + 1));

@@ -84,6 +84,7 @@ public class PlayerMoveManager : NetworkBehaviour
         }
 
         playerSticks = GameObject.FindGameObjectWithTag("Data").GetComponent<NetworkData>().playerSticks;
+        setUpTileEnemies();
         if (MapTileSpecialEvents.Instance.mapTiles[mapNumber] == null)
         {
             Debug.Log("i couldnt put them in their proper spots");
@@ -104,7 +105,7 @@ public class PlayerMoveManager : NetworkBehaviour
 
 
 
-        setUpTileEnemies();
+        
         playerSticks = GameObject.FindGameObjectWithTag("Data").GetComponent<NetworkData>().playerSticks;
 
         //mostly an artifact of old system but w/e

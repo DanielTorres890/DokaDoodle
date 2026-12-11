@@ -40,9 +40,9 @@ public class TargetDebuffItem : ItemBase
 
     private void Subscribe(int player, int itemId)
     {
+        Debug.Log("HOW MAN " + ClientChecks.Instance.inventoryVisuals.transform.parent.gameObject.activeSelf);
         FreeMover.Instance.FreeCamera(TileArrowRules.AllEnemies);
         FreeMover.Instance.onTileSelect.AddListener(ValidOption);
-       
         FreeMover.Instance.onUndoFree.AddListener(delegate { ClientChecks.Instance.UndoItemUseRpc(); });
         FreeMover.Instance.onUndoFree.AddListener(delegate { ClientChecks.Instance.onItemUse.RemoveListener(delegate { Subscribe(player, itemId); }); });
 

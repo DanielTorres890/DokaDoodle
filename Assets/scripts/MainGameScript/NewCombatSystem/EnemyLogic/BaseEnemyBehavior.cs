@@ -41,6 +41,7 @@ public class BaseEnemyBehavior : NetworkBehaviour
     public float distanceToGround = 1f;
     [DoNotSerialize] public Rigidbody rb;
     [DoNotSerialize] public AudioSource source;
+    private int idleHash;
     public override void OnNetworkSpawn()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -56,7 +57,7 @@ public class BaseEnemyBehavior : NetworkBehaviour
 
         overrideController["DefaultVictory"] = victoryAnimation;
 
-
+        idleHash = Animator.StringToHash("Base Layer.Idle");
 
         if (IsServer)
         {
@@ -243,14 +244,16 @@ public class BaseEnemyBehavior : NetworkBehaviour
         
         selectedAttack = myManager.stats.attacks[attackIndex];
 
-        
+       
+
         overrideController["DefaultStartUp"] = attackAnimations[attackIndex].startUp;
         
         overrideController["DefaultAttack"] = attackAnimations[attackIndex].attack;
         animator.SetFloat("AnimSpeed", attackAnimations[attackIndex].animationSpeed);
         animator.runtimeAnimatorController = overrideController;
         animator.SetBool("Walking", false);
-        if(selectedAttack.startUpNoise)
+        animator.Play(idleHash, 0,0f);
+        if (selectedAttack.startUpNoise)
         {
             source.volume = SettingsManager.instance.SFXVolume;
             source.clip = selectedAttack.startUpNoise;
@@ -293,6 +296,7 @@ public class BaseEnemyBehavior : NetworkBehaviour
     {
      
         animator.SetBool("Attacking", whatDo);
+        
     }
     public void SetWalkingAnim(bool whatDo)
     {

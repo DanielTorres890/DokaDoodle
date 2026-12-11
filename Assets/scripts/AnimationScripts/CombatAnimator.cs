@@ -17,7 +17,7 @@ public class CombatAnimator : NetworkBehaviour
     [SerializeField] private GameObject spawnedWeapon;
 
     private playerData playerInfo;
-
+    private int idleHash;
    
     public void Start()
     {
@@ -33,6 +33,7 @@ public class CombatAnimator : NetworkBehaviour
 
         overrideController = new AnimatorOverrideController(animator.runtimeAnimatorController);
         overrideController["DefaultVictory"] = NetworkData.Instance.victoryAnimDatabase.GetItem[playerInfo.victoryAnimId];
+        idleHash = Animator.StringToHash("Main.Idle");
     }
 
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
@@ -103,7 +104,7 @@ public class CombatAnimator : NetworkBehaviour
 
         animator.runtimeAnimatorController = overrideController;
         animator.SetBool("StartUp", true);
-        
+        animator.Play(idleHash, 0, 0f);
         EndCurrentAttack();
         
         

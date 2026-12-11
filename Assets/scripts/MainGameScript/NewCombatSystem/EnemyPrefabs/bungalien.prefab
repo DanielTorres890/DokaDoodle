@@ -579,6 +579,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     stunImmune: 0
+    resistDeath: 0
     attacks:
     - {fileID: 0}
     defenses:
@@ -679,6 +680,7 @@ MonoBehaviour:
   energyRegen: 1
   chargeDuration: 0
   visualsParent: {fileID: 4165645849881084928}
+  gettingHitSFX: {fileID: 0}
 --- !u!114 &-7284265792361973657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -976,10 +978,11 @@ MonoBehaviour:
   animator: {fileID: -2458163416096458169}
   overrideController: {fileID: 0}
   walkingAnimation: {fileID: 7400000, guid: 43806e93d47f4b747ab76d6f26760938, type: 2}
+  walkingAnimSpeed: 1
   victoryAnimation: {fileID: 0}
   attackAnimations:
   - startUp: {fileID: 7400000, guid: 0932244beecc6de498f250e440086b15, type: 2}
-    attack: {fileID: 7400000, guid: 0932244beecc6de498f250e440086b15, type: 2}
+    attack: {fileID: 7400000, guid: 2285d65c43d492245815850e5f2493e4, type: 2}
     animationSpeed: 1
   - startUp: {fileID: 7400000, guid: d15475a20eb34a845b76c6f05d334fb7, type: 2}
     attack: {fileID: 7400000, guid: 31bcfdef2561ec9459fa380eeec6abb8, type: 2}
@@ -987,6 +990,7 @@ MonoBehaviour:
   releaseTimer: 0
   timeToHold: 0
   baseMoveSpeed: 4
+  distanceToGround: 1
   rb: {fileID: -1730922337866841109}
   source: {fileID: -1533824708887957004}
   minimumRange: 3

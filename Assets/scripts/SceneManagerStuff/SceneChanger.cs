@@ -49,7 +49,7 @@ public class SceneChanger : NetworkBehaviour
             ResetYoStuffAddRpc(sceneName);
             return;
         }
-        Debug.Log("did i tried to load without a fade ");
+        Debug.Log("I'm loading this scene " + sceneName);
         status = NetworkManager.Singleton.SceneManager.LoadScene(sceneName, LoadSceneMode.Additive);
         if (status != SceneEventProgressStatus.Started)
         {

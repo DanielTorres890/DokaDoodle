@@ -31,6 +31,7 @@ public abstract class WorldEventBase : ScriptableObject
     //I dont like making literally everything take a random number but i'm reallllyyy not sure where i'd even want to generate it since everywhere feels like a bad place
     public virtual void OnActivate(int randomNum)
     {
+        
         if (startCutscene)
         {
             WorldEventManager.Instance.currentCutscene = startCutscene;

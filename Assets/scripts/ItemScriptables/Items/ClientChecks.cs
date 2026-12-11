@@ -76,8 +76,8 @@ public class ClientChecks : NetworkBehaviour
     }
     public void Start()
     {
-       
-        
+
+        SettingsManager.instance.ChangeCursorState(true);
         StartCoroutine(WaitUntilAllLoaded());
         
     }
@@ -97,7 +97,7 @@ public class ClientChecks : NetworkBehaviour
             
             if(IsHost)
             {
-
+                Debug.Log("I'm loading a scene in ");
                 if(WorldEventManager.Instance.eventsToActivate.Count > 0 || WorldEventManager.Instance.eventsToDeactivate.Count > 0)
                 {
                     SceneChanger.Instance.loadClientScenesAddidtiveRpc(mapNames[1], true);
@@ -247,7 +247,7 @@ public class ClientChecks : NetworkBehaviour
         }
 
 
-
+        Debug.Log("Were there combatants? " + potentialCombatants.Count);
         if ((potentialCombatants.Count == 0 && !rumble) && !NetworkData.Instance.players[NetworkData.Instance.currentPlayer].isDead)
         {
 
@@ -416,7 +416,7 @@ public class ClientChecks : NetworkBehaviour
 
         
         inventoryVisuals.SetActive(false);
-        display.transform.parent.gameObject.SetActive(false);
+        
 
         displayText.lines.Add(NetworkData.Instance.playerInventories[player][inventoryNum].database.GetItem[itemId].useText);
         StartCoroutine(usedItem());
@@ -880,6 +880,8 @@ public class ClientChecks : NetworkBehaviour
             FinishCutscenes(); 
         }
     }
+
+
     private void FinishCutscenes()
     {
         if (IsHost)
@@ -916,8 +918,9 @@ public class ClientChecks : NetworkBehaviour
         while (displayText.gameObject.activeSelf)
         {
             yield return null;
-        }   
+        }
         //we pray for no desync 
+        Debug.Log("did i get a chance to dc? ");
         WorldEventManager.Instance.eventsToDeactivate[0].OnDeactivate();
         WorldEventManager.Instance.eventsToDeactivate.RemoveAt(0);
         if(WorldEventManager.Instance.currentCutscene != null ) {  }
@@ -969,7 +972,7 @@ public class ClientChecks : NetworkBehaviour
     }
     private IEnumerator EndOfFrameFirst()
     {
-        yield return new WaitForEndOfFrame();
+        yield return new WaitForNextFrameUnit();
 
         RoundStart();
     }
@@ -977,7 +980,12 @@ public class ClientChecks : NetworkBehaviour
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
     public void UndoItemUseRpc()
     {
+        
         if(displayText.gameObject.activeSelf) { return; }
+
+       
+        inventoryVisuals.SetActive(true);
+        display.gameObject.SetActive(true);
         display.transform.parent.gameObject.SetActive(true);
         display.gameObject.SetActive(true);
     }

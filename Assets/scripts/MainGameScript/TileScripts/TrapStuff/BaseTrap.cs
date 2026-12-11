@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 
 public abstract class BaseTrap : ScriptableObject
@@ -10,7 +11,7 @@ public abstract class BaseTrap : ScriptableObject
         if(tileId == -1) { return; }
 
         Debug.Log("LEGALLY DEPLOYED");
-        if(!NetworkData.Instance.IsServer) { return; }
+        if (!NetworkData.Instance.IsAllowed(NetworkData.Instance.currentPlayer, NetworkManager.Singleton.LocalClientId)) { return; }
 
         ClientChecks.Instance.DeployTrapRpc(tileId, NetworkData.Instance.trapDataBase.GetId[this]);
         

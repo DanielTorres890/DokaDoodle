@@ -11,4 +11,5 @@ public class CutSceneInfo : ScriptableObject
     public GameObject cutsceneBackground;
     public AudioClip backgroundMusic;
 
+    public string cutsceneSceneName = "Cutscene Scene";
 }

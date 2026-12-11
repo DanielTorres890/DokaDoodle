@@ -84,7 +84,7 @@ public class PlayerCombatManager : MonoBehaviour
         foreach (var ally in currentTile.partyMembers)
         {
             Debug.Log("Looked at this ally");
-            if (ally.allyOwner == NetworkData.Instance.currentPlayer) { continue; }
+            if (ally.allyOwner == NetworkData.Instance.currentPlayer || ally.isDead || ally.boardMovementState == PlayerFollowingStates.KnockedOut) { continue; }
             Debug.Log("Added this ally to combat" + ally.name);
             potentialEnemies.Add(ally);
             ally.setCombatActions();

@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: EnergyCharge
   m_EditorClassIdentifier: Assembly-CSharp::ChargeEnergy
   description: Restores all your energy (that little blue bar you see in combat)
-  attackName: Energy Charge
+  attackName: Energy Recharge
   startUp: 1
   attackDuration: 0
   endLag: 0.1
+  startCooldown: 0
   cooldown: 20
   lifespan: 0
   energyDrain: 0
@@ -29,15 +30,17 @@ MonoBehaviour:
   dmgPotencyEffect: 2
   sizePotencyEffect: 2
   stateToBe: 0
+  attackState: 4
   chargeable: 0
   attackPrefab: {fileID: 2566779757777240371, guid: 84a2f44ab20caeb42b34d1f04dcb43a7, type: 3}
-  startUpPrefab: {fileID: 319089739322008515, guid: a1ba402a4fe4fb340ac61523e8e8f7b0, type: 3}
+  startUpPrefab: {fileID: 319089739322008515, guid: 5fe3d5979b8df0c479bd7118c5a31e00, type: 3}
   weaponPrefab: {fileID: 0}
   weaponPosition: {x: 0, y: 0, z: 0}
   spawnFx: {fileID: 0}
   offset: {x: 0, y: 0, z: 0}
   ablitySize: {x: 1, y: 1, z: 1}
   visualRoation: {x: 0, y: 0, z: 0}
+  lockRotation: 0
   baseDamage: 0
   multipliers:
   - attribute: 0
@@ -77,11 +80,13 @@ MonoBehaviour:
   startUpNoise: {fileID: 0}
   attackSound: {fileID: 0}
   onHitSound: {fileID: 0}
+  onCritSound: {fileID: 0}
   onHitEffects: []
   targets:
     serializedVersion: 2
     m_Bits: 0
   conditions: []
   colorByWeapon: 0
+  parentToPlayer: 0
   StatusEffects: []
   ChargePercent: 100

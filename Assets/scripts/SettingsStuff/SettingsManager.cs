@@ -65,7 +65,17 @@ public class SettingsManager : MonoBehaviour
         }
 
     }
-
+    public void ChangeCursorState(bool activeState)
+    {
+        if(activeState)
+        {
+            Cursor.lockState = CursorLockMode.None;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+    }
     public void OnApplicationFocus(bool focus)
     {
        

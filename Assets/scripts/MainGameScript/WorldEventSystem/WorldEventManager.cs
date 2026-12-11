@@ -66,12 +66,31 @@ public class WorldEventManager : NetworkBehaviour, IDataPersistance
     }
     public void ProgressDay()
     {
+        foreach(var events in activeWorldEvents)
+        {
+            if (worldDatabase.GetItem[events.eventId].Condition(events.turnsPassed))
+            {
+                //not a fan but this should force events to end sooner 
+                events.Progress();
+            }
+        }
         if(!playedTurn) 
         {
-            
-            ClientChecks.Instance.TurnStartChecks();
+            if (IsHost && (eventsToActivate.Count > 0 || eventsToDeactivate.Count > 0))
+            {
+                ClientChecks.Instance.WorldEventRpc(Random.Range(0, 100));
+            }
+            else if (IsHost)
+            {
+                NoEventRpc(); //idk if this is the only way but the sphaghetti is starting to get real
+            }
+            else
+            {
+                ClientChecks.Instance.TurnStartChecks();
+            }
             return;
         }
+
         playedTurn = false;
         turns++;
         foreach (var events in activeWorldEvents)
@@ -182,7 +201,7 @@ public class WorldEventManager : NetworkBehaviour, IDataPersistance
     {
       
         currentCutscene = worldDatabase.GetItem[eventId].startCutscene;
-        if (IsHost) { SceneChanger.Instance.loadClientScenesServerRpc("Cutscene Scene"); }
+        if (IsHost) { SceneChanger.Instance.loadClientScenesServerRpc(currentCutscene.cutsceneSceneName); }
     }
     private bool AlreadyActive(WorldEventBase eventToCheck)
     {
