@@ -181,8 +181,10 @@ public class StealEventManager : NetworkBehaviour
     private ItemBase StealItem(int inventoryNumber, int randomNum)
     {
         ItemBase stolenItem = NetworkData.Instance.playerInventories[selectedPlayer][inventoryNumber].container[randomNum % NetworkData.Instance.playerInventories[selectedPlayer][inventoryNumber].container.Count].item;
-        NetworkData.Instance.playerInventories[selectedPlayer][inventoryNumber].RemoveItem(stolenItem);
-        NetworkData.Instance.playerInventories[NetworkData.Instance.GetCurrentPlayer().playerNumber][inventoryNumber].AddItem(stolenItem);
+        if(IsHost)
+        NetworkData.Instance.LoseItemRpc(selectedPlayer, randomNum % NetworkData.Instance.playerInventories[selectedPlayer][inventoryNumber].container.Count, inventoryNumber);
+        NetworkData.Instance.AddItemToInventory(selectedPlayer, stolenItem);
+      
         return stolenItem;
     }
     //public void ConfirmBoast()

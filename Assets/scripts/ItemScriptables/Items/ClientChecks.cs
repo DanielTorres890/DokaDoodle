@@ -221,8 +221,8 @@ public class ClientChecks : NetworkBehaviour
         if (NetworkData.Instance.players[NetworkData.Instance.currentPlayer].isDead)
         {
             mainMenuButtons.SetActive(false);
-
-            if (IsServer) { ClientChecks.Instance.DisplayDeadRpc(); }
+            ClientChecks.Instance.DisplayDead();
+          
             return;
         }
 
@@ -389,6 +389,7 @@ public class ClientChecks : NetworkBehaviour
         int itemId = currentItemId;
         int inventoryNum = currentInvNumber;
         onItemUse.Invoke();
+        inventoryVisuals.SetActive(false);
         ItemBase thisItem = NetworkData.Instance.playerInventories[player][inventoryNum].database.GetItem[itemId];
         if (thisItem.interrupt) { return; }
 
@@ -399,7 +400,6 @@ public class ClientChecks : NetworkBehaviour
         
 
         
-        inventoryVisuals.SetActive(false);
 
         displayText.lines.Add(thisItem.useText);
         StartCoroutine(usedItem());
@@ -591,8 +591,8 @@ public class ClientChecks : NetworkBehaviour
          StartCoroutine(previewFight());
      } */
 
-    [Rpc(SendTo.ClientsAndHost,InvokePermission = RpcInvokePermission.Everyone)]
-    public void DisplayDeadRpc()
+
+    public void DisplayDead()
     {
         displayText.lines.Clear();
         

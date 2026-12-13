@@ -16,7 +16,7 @@ MonoBehaviour:
   attackName: Furious Strikes
   startUp: 0.25
   attackDuration: 0
-  endLag: 0.55
+  endLag: 1.1
   startCooldown: 0
   cooldown: 12
   lifespan: 4
@@ -47,7 +47,7 @@ MonoBehaviour:
     mult: 0.5
   defenseMult:
   - attribute: 3
-    mult: 0.25
+    mult: 0.4
   antiGuardMultipliers:
   - attribute: 0
     mult: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
   totalBursts: 5
   startingRotationOffset: -15
   individualAttack: {fileID: 2566779757777240371, guid: 11e466750e8adef42bf9c4938d0ce96a, type: 3}
-  interval: 0.1
+  interval: 0.2
   intervalRotation: 30
   attackInfo: {fileID: 11400000, guid: 624f23ed2bf8f504eb4aa48a590b999f, type: 2}
   attackOffset: {x: 0, y: 2, z: 1}

@@ -92,6 +92,7 @@ public class TileEventManager : NetworkBehaviour
             yield return null;
         }
         
+        if(IsHost)
         SceneChanger.Instance.loadClientScenesServerRpc("MainGameUI");
     }
 
