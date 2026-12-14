@@ -47,7 +47,10 @@ public class DialogueScript : NetworkBehaviour
         if (nextScene != "Fake")
         {
             if (IsHost)
+            {
                 endEvent.AddListener(delegate { SceneChanger.Instance.loadClientScenesServerRpc(nextScene); });
+            }
+                
         }
         else
         {

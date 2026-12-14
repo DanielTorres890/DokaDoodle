@@ -634,9 +634,14 @@ public class NetworkData : NetworkBehaviour, IDataPersistance
         }
 
     }
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    public void AddItemRpc(int playerId, int invNum, int itemNum)
+    {
+        AddItemToInventory(playerId, NetworkData.Instance.playerInventories[0][invNum].database.GetItem[itemNum]);
+    }
     public bool AddItemToInventory(int playerId, ItemBase item)
     {
-        
+        Debug.Log("This player " + playerId + " Should gain this item " + item.itemName);
         int type = item.determineType();
 
 
@@ -659,6 +664,11 @@ public class NetworkData : NetworkBehaviour, IDataPersistance
     {
 
 
+        LoseItem(playerid, itemNum, inventoryNum);
+       
+    }
+    public void LoseItem(int playerid, int itemNum, int inventoryNum)
+    {
         if (inventoryNum == 3)
         {
             if (NetworkData.Instance.players[playerid].equipItems[ItemType.Equipment] == itemNum)
@@ -667,7 +677,6 @@ public class NetworkData : NetworkBehaviour, IDataPersistance
             }
         }
         NetworkData.Instance.playerInventories[playerid][inventoryNum].container.RemoveAt(itemNum);
-       
     }
     public void setNextTurnNum()
     {

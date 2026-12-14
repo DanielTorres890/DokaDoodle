@@ -12,7 +12,7 @@ public class DefaultTile : TileScript
 
     public ConditionalCombat[] conditionalCombats;
 
-    private static bool forceEvent = false;
+    private static bool forceEvent = true;
     public override void TileEvent()
     {
         

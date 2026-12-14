@@ -1,7 +1,9 @@
+using PrimeTween;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
-using Unity.VisualScripting;
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,6 +22,7 @@ public class TileEventManager : NetworkBehaviour
     [SerializeField] private float startButtonX;
     [SerializeField] private AudioSource soundSource;
 
+    public List<Action> eventEndQueue;
 
 
     // Start is called before the first frame update
@@ -31,7 +34,7 @@ public class TileEventManager : NetworkBehaviour
 
         dialogueScript = dialogue.GetComponent<DialogueScript>();
         soundSource = GetComponent<AudioSource>();
-        
+        eventEndQueue = new List<Action>();
         dialogue.SetActive(true);
         dialogueScript.whoInControl = NetworkData.Instance.currentPlayer;
         dialogueScript.lines = new List<string>(NetworkData.Instance.currentEvent.dialouge);
@@ -77,9 +80,7 @@ public class TileEventManager : NetworkBehaviour
 
     public void EndEvent()
     {
-        if(!dialogue.activeSelf)
-        NetworkData.Instance.setNextTurnNum();
-
+       
         dialogue.SetActive(true);
         dialogueScript.startDialogue();
         StartCoroutine(additionalDialogue());
@@ -91,11 +92,27 @@ public class TileEventManager : NetworkBehaviour
         {
             yield return null;
         }
-        
-        if(IsHost)
-        SceneChanger.Instance.loadClientScenesServerRpc("MainGameUI");
+
+        EndQueue();
     }
 
+    public void EndQueue()
+    {
+        if(eventEndQueue.Count > 0)
+        {
+            eventEndQueue[0].Invoke();
+            eventEndQueue.RemoveAt(0);
+        }
+        else
+        {
+            NetworkData.Instance.setNextTurnNum();
+            if (IsHost)
+            {
+                Tween.Delay(0.15f, delegate { SceneChanger.Instance.loadClientScenesServerRpc("MainGameUI"); });
+            }
+                
+        }
+    }
     public List<GameObject> createOptions(GameObject button, int num = 2)
     {
         var options = new List<GameObject>();
@@ -112,7 +129,7 @@ public class TileEventManager : NetworkBehaviour
     {
         if (!NetworkData.Instance.IsAllowed(NetworkData.Instance.currentPlayer, NetworkManager.Singleton.LocalClientId))
             return;
-        RandomSyncRpc(Random.Range(0, amount));
+        RandomSyncRpc(UnityEngine.Random.Range(0, amount));
     }
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
     private void RandomSyncRpc(int num)

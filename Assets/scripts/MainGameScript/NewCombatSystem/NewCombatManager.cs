@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using Unity.Cinemachine;
+using Unity.Collections.LowLevel.Unsafe;
 using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -80,6 +81,9 @@ public class NewCombatManager : NetworkBehaviour
 
     public GameObject spectateUI;
     public GameObject inCombatUI;
+
+    public GameObject equipButtons;
+
     public DashCdDisplay dashCdDisplay;
     [SerializeField] private healthbar BossHealthBar;
     public List<AllyAIWrapper> allyPrefabs;
@@ -91,6 +95,10 @@ public class NewCombatManager : NetworkBehaviour
     private float musicDelay = .5f;
 
     public List<Action> fightEndQueue;
+
+
+    //only if the winner is a player since this is really only used for equipping items
+    private int winnerId;
     private void Awake()
     {
         AudioSource = GetComponent<AudioSource>();
@@ -622,6 +630,7 @@ public class NewCombatManager : NetworkBehaviour
         {
             playerData player = (playerData)victor.stats;
 
+            winnerId = player.playerNumber;
             List<int> partyLevelsGained = new List<int>();
             //its implied that if combat ends the only ones left would be your allies
 
@@ -659,8 +668,10 @@ public class NewCombatManager : NetworkBehaviour
             bool partyLevelUp = partyLevelsGained.Count > 0;
             int itemType = -1;
 
+            bool equippableItem = false;
             foreach (var item in itemsPicked)
             {
+                if(item.determineType() == 3) { equippableItem = true; }
                 if (NetworkData.Instance.AddItemToInventory(player.playerNumber, item))
                 {
                     isFull = true;
@@ -727,6 +738,10 @@ public class NewCombatManager : NetworkBehaviour
             endBattleInfo.endEvent.AddListener(delegate { endBattleInfo.gameObject.SetActive(false); });
             endBattleInfo.endEvent.AddListener(delegate { BattleEndEvents(); });
             endBattleInfo.endEvent.AddListener(delegate { contributionsDisplay.gameObject.SetActive(false); });
+            if (equippableItem)
+            {
+                fightEndQueue.Add(delegate { equipButtons.gameObject.SetActive(true); });
+            }
             if (leveledUp)
             {
                 fightEndQueue.Add(delegate { levelUpUI.Setup(); });
@@ -1177,6 +1192,37 @@ public class NewCombatManager : NetworkBehaviour
         }
 
     }
+
+    public void EquipItem()
+    {
+        if (!NetworkData.Instance.IsAllowed(NetworkData.Instance.currentPlayer, NetworkManager.Singleton.LocalClientId)) { return; }
+        EquipItemRpc();
+    }
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    private void EquipItemRpc()
+    {
+        //incase anyone calls me out im well aware i dont often wait for clients to have finished but like cut me some slack
+        equipButtons.SetActive(false);
+        var inventory = NetworkData.Instance.playerInventories[winnerId][3];
+        inventory.container[inventory.container.Count - 1].item.PerformItemEffect(winnerId, inventory);
+        BattleEndEvents();
+    }
+
+    public void DontEquip()
+    {
+        if (!NetworkData.Instance.IsAllowed(NetworkData.Instance.currentPlayer, NetworkManager.Singleton.LocalClientId)) { return; }
+        DontEquipRpc();
+    }
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    private void DontEquipRpc()
+    {
+        equipButtons.SetActive(false);
+        BattleEndEvents();
+    }
+  
+
+
+
 }
 
 

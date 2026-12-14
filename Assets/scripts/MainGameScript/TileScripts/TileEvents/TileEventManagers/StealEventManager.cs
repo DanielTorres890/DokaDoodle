@@ -1,3 +1,5 @@
+using PrimeTween;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.Netcode;
@@ -10,11 +12,15 @@ public class StealEventManager : NetworkBehaviour
     public GameObject buttonPrefab;
     public GameObject stealOptionButtons;
     public GameObject confirmButton;
+    public GameObject equipButtons;
     public Transform playerSelectParent;
 
     public int[] stealOdds;
     private int selectedPlayer;
     private int selectedOption;
+
+    
+    private bool equipPrompt = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Start()
     {
@@ -71,27 +77,40 @@ public class StealEventManager : NetworkBehaviour
         FinishStealRpc(Random.Range(0,101));
 
     }
+
+
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
     private void FinishStealRpc(int rando)
     {
-        if(rando > stealOdds[selectedOption])
+        confirmButton.SetActive(false);
+        StartCoroutine(SceneChanger.Instance.FadeIn());
+        Tween.Delay(1.5f, delegate { StartCoroutine(SceneChanger.Instance.FadeOut()); });
+        Tween.Delay(1.75f, delegate { StealStuff(rando); });
+
+    }
+    private void StealStuff(int rando)
+    {
+        equipPrompt = false;
+        if (rando < stealOdds[selectedOption])
         {
-            TileEventManager.Instance.dialogueScript.lines = new List<string> { "I was able to snag "};
-            if(selectedOption == 0)
+            TileEventManager.Instance.dialogueScript.lines = new List<string> { "I was able to snag " };
+            if (selectedOption == 0)
             {
                 TileEventManager.Instance.dialogueScript.lines[0] += StealGold(rando);
             }
-            if(selectedOption == 1)
+            if (selectedOption == 1)
             {
                 TileEventManager.Instance.dialogueScript.lines[0] += StealItem(rando);
             }
-            if(selectedOption == 2)
+            if (selectedOption == 2)
             {
                 TileEventManager.Instance.dialogueScript.lines[0] += StealSkill(rando);
             }
-            if(selectedOption == 3)
+            if (selectedOption == 3)
             {
+
                 TileEventManager.Instance.dialogueScript.lines[0] += StealEquipment(rando);
+                equipPrompt = true;
             }
         }
         else
@@ -103,10 +122,14 @@ public class StealEventManager : NetworkBehaviour
             };
 
         }
+        if (equipPrompt)
+        {
+            TileEventManager.Instance.eventEndQueue.Add(delegate { equipButtons.SetActive(true); });
+        }
+
         TileEventManager.Instance.EndEvent();
         TileEventManager.Instance.dialogueScript.endEvent.RemoveListener(CreateButtons);
         confirmButton.SetActive(false);
-
     }
     private string StealGold(int randomNum)
     {
@@ -115,9 +138,13 @@ public class StealEventManager : NetworkBehaviour
         {
             returnString = " no gold, they had no money :(";
         }
-
-        returnString = "<color=blue>" + NetworkData.Instance.players[selectedPlayer].playerInfo[PlayerInfo.money] / 2 + "</color> gold";
-        NetworkData.Instance.players[selectedPlayer].GainMoney(-NetworkData.Instance.players[selectedPlayer].playerInfo[PlayerInfo.money] / 2);
+        else
+        {
+            returnString = "<color=blue>" + NetworkData.Instance.players[selectedPlayer].playerInfo[PlayerInfo.money] / 2 + "</color> gold";
+            NetworkData.Instance.GetCurrentPlayer().GainMoney(NetworkData.Instance.players[selectedPlayer].playerInfo[PlayerInfo.money] / 2);
+            NetworkData.Instance.players[selectedPlayer].GainMoney(-NetworkData.Instance.players[selectedPlayer].playerInfo[PlayerInfo.money] / 2);
+        }
+            
         return returnString;
     }
     private string StealItem(int randomNum)
@@ -181,10 +208,10 @@ public class StealEventManager : NetworkBehaviour
     private ItemBase StealItem(int inventoryNumber, int randomNum)
     {
         ItemBase stolenItem = NetworkData.Instance.playerInventories[selectedPlayer][inventoryNumber].container[randomNum % NetworkData.Instance.playerInventories[selectedPlayer][inventoryNumber].container.Count].item;
-        if(IsHost)
-        NetworkData.Instance.LoseItemRpc(selectedPlayer, randomNum % NetworkData.Instance.playerInventories[selectedPlayer][inventoryNumber].container.Count, inventoryNumber);
-        NetworkData.Instance.AddItemToInventory(selectedPlayer, stolenItem);
-      
+        NetworkData.Instance.AddItemToInventory(NetworkData.Instance.currentPlayer, stolenItem);
+        NetworkData.Instance.LoseItem(selectedPlayer, randomNum % NetworkData.Instance.playerInventories[selectedPlayer][inventoryNumber].container.Count, inventoryNumber);
+        
+        Debug.Log("An item should've been lost and gained");
         return stolenItem;
     }
     //public void ConfirmBoast()
@@ -229,5 +256,39 @@ public class StealEventManager : NetworkBehaviour
     {
         stealOptionButtons.SetActive(true);
         confirmButton.SetActive(false);
+    }
+    public void EquipItem()
+    {
+        if (!NetworkData.Instance.IsAllowed(NetworkData.Instance.currentPlayer, NetworkManager.Singleton.LocalClientId)) { return; }
+        EquipItemRpc();
+    }
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    private void EquipItemRpc()
+    {
+        //incase anyone calls me out im well aware i dont often wait for clients to have finished but like cut me some slack
+        equipButtons.SetActive(false);
+        StartCoroutine(untilSeen());
+    }
+
+    public void DontEquip()
+    {
+        if (!NetworkData.Instance.IsAllowed(NetworkData.Instance.currentPlayer, NetworkManager.Singleton.LocalClientId)) { return; }
+        DontEquipRpc();
+    }
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    private void DontEquipRpc()
+    {
+        equipButtons.SetActive(false);
+        TileEventManager.Instance.EndQueue();
+    }
+    private IEnumerator untilSeen()
+    {
+        while (!equipPrompt)
+        {
+            yield return null;
+        }
+        var inventory = NetworkData.Instance.playerInventories[NetworkData.Instance.currentPlayer][3];
+        inventory.container[inventory.container.Count - 1].item.PerformItemEffect(NetworkData.Instance.currentPlayer, inventory);
+        TileEventManager.Instance.EndQueue();
     }
 }

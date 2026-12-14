@@ -28,7 +28,7 @@ public class SceneChanger : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     public void loadClientScenesServerRpc(string sceneName)
     {
-        
+        Debug.Log("Where did i come from?");
         if (sceneName == "Fake") { return;  }
         LoadComplete = false;
         
@@ -134,7 +134,21 @@ public class SceneChanger : NetworkBehaviour
     {
         return LoadComplete;
     }
-   
+    public IEnumerator FadeIn()
+    {
+        float t = 0f;
+        Color c = fadeInOut.color;
+        while (t < fadeInTime)
+        {
+            t += Time.deltaTime;
+            c.a = t / fadeOutTime;
+            fadeInOut.color = c;
+            yield return null;
+        }
+        
+        fadedIn = true;
+    }
+
     IEnumerator FadeIn(string sceneName, LoadSceneMode loadmode)
     {
         float t = 0f;
@@ -198,7 +212,7 @@ public class SceneChanger : NetworkBehaviour
         }
         fadedIn = true;
     }
-    IEnumerator FadeOut()
+    public IEnumerator FadeOut()
     {
         float t = 0f;
         Color c = fadeInOut.color;

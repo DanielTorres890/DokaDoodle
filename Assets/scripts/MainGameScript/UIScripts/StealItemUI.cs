@@ -92,11 +92,14 @@ public class StealItemUI : NetworkBehaviour
         var stolenPlayerInventory = NetworkData.Instance.playerInventories[stolenPlayer][stolenItemInv].container;
         var stealingPlayerInventory = NetworkData.Instance.playerInventories[stealingPlayer][stolenItemInv];
 
-
+        var item = stolenPlayerInventory[stolenItem].item;
         bool success = stealingPlayerInventory.AddItem(stolenPlayerInventory[stolenItem].item);
+        NetworkData.Instance.LoseItem(stolenPlayer, stolenItem, stolenItemInv);
+        if (NewCombatManager.instance && item.determineType() == 3)
+        {
+            NewCombatManager.instance.fightEndQueue.Add(delegate { NewCombatManager.instance.equipButtons.SetActive(true); });
+        }
 
-        if(IsHost)
-        NetworkData.Instance.LoseItemRpc(stolenPlayer, stolenItem, stolenItemInv);
         finishSteal.Invoke(success, stolenItemInv);
         gameObject.SetActive(false);
     }

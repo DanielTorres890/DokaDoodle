@@ -26,6 +26,7 @@ public class ClientChecks : NetworkBehaviour
     public GameObject mainMenuButtons;
     public GameObject cameraControlDisplay;
     public GameObject inventoryVisuals;
+    public GameObject equipButtons;
     public TileInfoDisplay tileInfoDisplay;
     
 
@@ -51,6 +52,7 @@ public class ClientChecks : NetworkBehaviour
     private int currentPlayerLook;
     private int currentItemId;
     private int currentInvNumber;
+    public List<Action> turnEndActions;
     //im gonna be so fr this whole thingy i have going on with this class is some big buns and im sorry to anyone who looks at this
     //(the main issue is im doing wayyy to much in here in the worst ways possible
    
@@ -76,7 +78,7 @@ public class ClientChecks : NetworkBehaviour
     }
     public void Start()
     {
-
+        turnEndActions = new List<Action>();
         SettingsManager.instance.ChangeCursorState(true);
         StartCoroutine(WaitUntilAllLoaded());
         
@@ -478,6 +480,7 @@ public class ClientChecks : NetworkBehaviour
         
         
     }
+
     public void GotOuchie(int damageTaken)
     {
         displayText.lines.Clear();
@@ -678,7 +681,7 @@ public class ClientChecks : NetworkBehaviour
         PlayerMoveManager.Instance.cameraMove = false;
         mainMenuButtons.SetActive(true);
     }
-
+    
     private IEnumerator previewFight()
     {
 
@@ -725,25 +728,68 @@ public class ClientChecks : NetworkBehaviour
 
             yield return null;
         }
-        if (IsServer)
+        if (inventoryNum == 3)
         {
+            turnEndActions.Add(delegate { equipButtons.SetActive(true); });
             
-            if(overflow)
+        }
+       
+        if (overflow)
+        {
+            turnEndActions.Add(delegate
             {
+                LoseItemManager.instance.finishLose.AddListener(TurnEndQueue);
+                if (IsServer)
+                {
 
-                LoseItemManager.instance.SetUp(player,inventoryNum);
-                LoseItemManager.instance.finishLose.AddListener(PlayerMoveManager.Instance.NextTurnRpc);
-                Debug.Log("Im only subbed once right?");
-            }
-            else
-            {
-                PlayerMoveManager.Instance.NextTurnRpc();
-                Debug.Log("Am i skipping to here? ");
-            }
+                    LoseItemManager.instance.SetUp(player, inventoryNum);
+                    
+                    Debug.Log("Im only subbed once right?");
+                }
+            });
                 
         }
-        
+        TurnEndQueue();
 
+    }
+    public void EquipItem()
+    {
+        if (!NetworkData.Instance.IsAllowed(NetworkData.Instance.currentPlayer, NetworkManager.Singleton.LocalClientId)) { return; }
+        EquipItemRpc();
+    }
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    private void EquipItemRpc()
+    {
+        //incase anyone calls me out im well aware i dont often wait for clients to have finished but like cut me some slack
+        equipButtons.SetActive(false);
+        var inventory = NetworkData.Instance.playerInventories[NetworkData.Instance.currentPlayer][3];
+        inventory.container[inventory.container.Count - 1].item.PerformItemEffect(NetworkData.Instance.currentPlayer, inventory);
+        TurnEndQueue();
+    }
+
+    public void DontEquip()
+    {
+        if (!NetworkData.Instance.IsAllowed(NetworkData.Instance.currentPlayer, NetworkManager.Singleton.LocalClientId)) { return; }
+        DontEquipRpc();
+    }
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    private void DontEquipRpc()
+    {
+        equipButtons.SetActive(false);
+        TurnEndQueue();
+    }
+    public void TurnEndQueue()
+    {
+        if(turnEndActions.Count > 0)
+        {
+            turnEndActions[0].Invoke();
+            turnEndActions.RemoveAt(0);
+        }
+        else
+        {
+            if(IsHost)
+            PlayerMoveManager.Instance.NextTurnRpc();
+        }
     }
     private IEnumerator GetOuchDisplay()
     {

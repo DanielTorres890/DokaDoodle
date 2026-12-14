@@ -84,7 +84,13 @@ public class ChatBoxCommands : MonoBehaviour
             }
 
         }
-        
+        else if (textInput[..5] == "/item")
+        {
+            int.TryParse(char.ToString(textInput[6]), out int playerNum);
+            int.TryParse(char.ToString(textInput[8]), out int invNum);
+            int.TryParse(char.ToString(textInput[10]), out int itemNum);
+            NetworkData.Instance.AddItemRpc(playerNum, invNum, itemNum);
+        }
         else
         {
             UnknownCommand();
