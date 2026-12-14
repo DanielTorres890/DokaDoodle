@@ -30,9 +30,10 @@ MonoBehaviour:
   dmgPotencyEffect: 2
   sizePotencyEffect: 2
   stateToBe: 0
+  attackState: 4
   chargeable: 0
   attackPrefab: {fileID: 2566779757777240371, guid: 025be11524405ff43871ea2fd91b5485, type: 3}
-  startUpPrefab: {fileID: 319089739322008515, guid: a1ba402a4fe4fb340ac61523e8e8f7b0, type: 3}
+  startUpPrefab: {fileID: 319089739322008515, guid: 5fe3d5979b8df0c479bd7118c5a31e00, type: 3}
   weaponPrefab: {fileID: 0}
   weaponPosition: {x: 0, y: 0, z: 0}
   spawnFx: {fileID: 0}
@@ -65,6 +66,7 @@ MonoBehaviour:
   startUpNoise: {fileID: 8300000, guid: fe5b0379a8902664cb324f9689b437c8, type: 3}
   attackSound: {fileID: 0}
   onHitSound: {fileID: 0}
+  onCritSound: {fileID: 0}
   onHitEffects: []
   targets:
     serializedVersion: 2

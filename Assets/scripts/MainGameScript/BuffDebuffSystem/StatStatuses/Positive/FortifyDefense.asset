@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: FortifyDefense
   m_EditorClassIdentifier: 
   duration: 14
+  progressInCombat: 1
   combatOnly: 1
   stackable: 0
-  buffFx: {fileID: 5232324863387366882, guid: f65b7f489e620484589a5c57122dae55, type: 3}
+  removeOnDeath: 0
+  buffFx: {fileID: 5232324863387366882, guid: 3cef152cc10888146a12a56da9afbaa3, type: 3}
+  displayIcon: {fileID: 0}
+  buffDescription: 
   stats:
   - attribute: 8
     value: 50
