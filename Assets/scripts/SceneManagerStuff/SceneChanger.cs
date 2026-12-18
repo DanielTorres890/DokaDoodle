@@ -25,7 +25,7 @@ public class SceneChanger : NetworkBehaviour
         
     }
 
-    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Server)]
     public void loadClientScenesServerRpc(string sceneName)
     {
         Debug.Log("Where did i come from?");
@@ -36,7 +36,7 @@ public class SceneChanger : NetworkBehaviour
         
         
     }
-    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Server)]
     public void loadClientScenesAddidtiveRpc(string sceneName, bool fadeIn = false)
     {
         if (sceneName == "Fake") { return; }
@@ -70,20 +70,20 @@ public class SceneChanger : NetworkBehaviour
         }
     }
 
-    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
     private void FadeInUnloadRpc(string sceneName)
     {
         StartCoroutine(FadeInUnload(sceneName));
     }
 
-    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
     private void ResetYoStuffRpc(string scenename)
     {
         
         StartCoroutine(FadeIn(scenename, LoadSceneMode.Single));
     }
 
-    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
     private void ResetYoStuffAddRpc(string scenename)
     {
 

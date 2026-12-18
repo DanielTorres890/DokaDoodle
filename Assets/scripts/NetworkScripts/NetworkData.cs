@@ -680,6 +680,11 @@ public class NetworkData : NetworkBehaviour, IDataPersistance
         }
         NetworkData.Instance.playerInventories[playerid][inventoryNum].container.RemoveAt(itemNum);
     }
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    public void setNextTurnNumRpc()
+    {
+        setNextTurnNum();
+    }
     public void setNextTurnNum()
     {
         
@@ -688,6 +693,7 @@ public class NetworkData : NetworkBehaviour, IDataPersistance
         else { NetworkData.Instance.currentPlayer = 0; }
         
     }
+    
     public void setBackTurnNum()
     {
         if(NetworkData.Instance.currentPlayer > 0) { NetworkData.Instance.currentPlayer -=  1; }

@@ -28,15 +28,16 @@ public class SFXManager : MonoBehaviour
         sfxPlayer.volume = SettingsManager.instance.SFXVolume;
 
     }
-    public void PlaySFX(AudioClip clip)
+    public void PlaySFX(AudioClip clip, float pitch = 1)
     {
         sfxPlayer.clip = clip;
+        sfxPlayer.pitch = pitch;
         sfxPlayer.Play();
        
     }
-    public void PlaySFXSeperate(AudioClip clip)
+    public void PlaySFXSeperate(AudioClip clip, float pitch = 1)
     {
-        GameObject tempGO = new GameObject("TempAudioPool"); 
+        GameObject tempGO = new GameObject("TempAudio"); 
         AudioSource aSource = tempGO.AddComponent<AudioSource>();
         aSource.clip = clip;
         aSource.volume = sfxPlayer.volume;

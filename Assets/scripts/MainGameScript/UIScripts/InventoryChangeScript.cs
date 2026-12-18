@@ -88,6 +88,7 @@ public class InventoryChangeScript : NetworkBehaviour
         }
         
         inventoryDisplay.CreateDisplay( whomsInventory, currentInventory);
+        if(invSlotsDisplay)
         invSlotsDisplay.CreateDisplay(whomsInventory, currentInventory);
         if (sizeText)
             sizeText.text = inventoryDisplay.inventory.container.Count.ToString() + "/" + inventoryDisplay.inventory.MAXSIZE.ToString();
@@ -125,7 +126,8 @@ public class InventoryChangeScript : NetworkBehaviour
         }
 
         inventoryDisplay.CreateDisplay(whomsInventory, currentInventory);
-        invSlotsDisplay.CreateDisplay(whomsInventory, currentInventory);
+        if (invSlotsDisplay)
+            invSlotsDisplay.CreateDisplay(whomsInventory, currentInventory);
         if (sizeText)
             sizeText.text = inventoryDisplay.inventory.container.Count.ToString() + "/" + inventoryDisplay.inventory.MAXSIZE.ToString();
     }

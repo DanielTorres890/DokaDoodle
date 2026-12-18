@@ -374,7 +374,9 @@ public class AbilityManager : NetworkBehaviour
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
     public virtual void ImHitRpc(int damageAmt, int ByWho, int random)
     {
-        bool didCrit = random <= NewCombatManager.instance.allCombatants[ByWho].stats.CritChance();
+        bool didCrit = false;
+        if(ByWho>= 0)
+          didCrit = random <= NewCombatManager.instance.allCombatants[ByWho].stats.CritChance();
         
         float dmgMultiplier = 1;
         if(didCrit) { dmgMultiplier = 2; }

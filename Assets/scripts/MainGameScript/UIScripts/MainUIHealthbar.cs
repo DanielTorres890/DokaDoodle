@@ -20,6 +20,7 @@ public class MainUIHealthbar : MonoBehaviour
     {
         float healthDecimal = (float)NetworkData.Instance.GetCurrentPlayer().stats[Attributes.Health] / NetworkData.Instance.GetCurrentPlayer().stats[Attributes.MaxHealth];
         sliderBar.value = healthDecimal;
-        greenBar.color = new Color(1 - healthDecimal, healthDecimal, 0);
+        //So i know 
+        greenBar.color = new Color( Mathf.Clamp((1 - healthDecimal) * 2, 0, 1), Mathf.Clamp(healthDecimal * 2, 0, 1), 0);
     }
 }

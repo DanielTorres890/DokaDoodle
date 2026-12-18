@@ -97,14 +97,10 @@ public class PlayerMoveManager : NetworkBehaviour
         {
             StickPlacer();
         }
-        StartCoroutine(SpawnEnemyVisuals());
+        
     }
     public void RoundStart()
     {
-        
-
-
-
         
         playerSticks = GameObject.FindGameObjectWithTag("Data").GetComponent<NetworkData>().playerSticks;
 
@@ -117,6 +113,7 @@ public class PlayerMoveManager : NetworkBehaviour
         playerCam.Follow = playerSticks[NetworkData.Instance.currentPlayer].transform;
         FreeMover.Instance.playerCam = playerCam;
         StickPlacer();
+        StartCoroutine(SpawnEnemyVisuals());
     }
     private void Update()
     {

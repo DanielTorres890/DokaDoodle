@@ -1,3 +1,4 @@
+using PrimeTween;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -816,7 +817,7 @@ public class NewCombatManager : NetworkBehaviour
 
         PlayerCombatManager.Instance.combatants.Clear();
         statUI.gameObject.SetActive(false);
-        NetworkData.Instance.setNextTurnNum();
+        
         endBattleInfo.gameObject.GetComponentInChildren<Button>().Select();
 
 
@@ -833,8 +834,13 @@ public class NewCombatManager : NetworkBehaviour
         }
         else
         {
-            if(IsHost)
-            SceneChanger.Instance.loadClientScenesServerRpc("MainGameUI");
+            
+            if (IsHost)
+            {
+                NetworkData.Instance.setNextTurnNumRpc();
+                Tween.Delay(.15f, delegate { SceneChanger.Instance.loadClientScenesServerRpc("MainGameUI"); });
+            }
+                
         }
 
     }
