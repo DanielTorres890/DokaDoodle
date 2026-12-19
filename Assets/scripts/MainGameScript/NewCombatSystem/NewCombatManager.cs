@@ -892,15 +892,7 @@ public class NewCombatManager : NetworkBehaviour
             }
 
         }
-        for (int i = tilereadCache.partyMembers.Count - 1; i >= 0; i--)
-        {
-
-            if (tilereadCache.partyMembers[i].isDead)
-            {
-                tilereadCache.partyMembers[i].Die();
-
-            }
-        }
+        
         List<int> deadPlayer = new List<int>();
         for (int i = tilereadCache.players.Count - 1; i >= 0; i--)
         {
@@ -929,9 +921,19 @@ public class NewCombatManager : NetworkBehaviour
                 }
             }
         }
-        
-        
-        
+
+        for (int i = tilereadCache.partyMembers.Count - 1; i >= 0; i--)
+        {
+
+            if (tilereadCache.partyMembers[i].isDead)
+            {
+                tilereadCache.partyMembers[i].Die();
+
+            }
+        }
+
+
+
         return deadPlayer;
     }
     

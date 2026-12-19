@@ -3143,6 +3143,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2023640745959093136, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 266003138}
+    - targetCorrespondingSourceObject: {fileID: 2023640745959093136, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 266003143}
   m_SourcePrefab: {fileID: 100100000, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
 --- !u!4 &266003130 stripped
 Transform:
@@ -3231,6 +3234,13 @@ MonoBehaviour:
     TransitionDuration: 0.25
     TriggerNameHash: -1300876850
     TransitionIndex: 2
+  - IsCrossFadeExit: 0
+    Layer: 0
+    OriginatingState: 753088835
+    DestinationState: -1366766848
+    TransitionDuration: 0
+    TriggerNameHash: -1366766848
+    TransitionIndex: 4
   AnimatorParameterEntries:
     ParameterEntries:
     - name: Speed
@@ -3253,7 +3263,25 @@ MonoBehaviour:
       NameHash: -1090111034
       Synchronize: 1
       ParameterType: 4
+    - name: UseItem
+      NameHash: -1366766848
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
+--- !u!114 &266003143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69542996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb7fed2f6bf43649ab1aba4c1980656, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnEvent
+  ShowTopMostFoldoutHeaderGroup: 1
+  spawnedObject: {fileID: 0}
 --- !u!1 &268516105
 GameObject:
   m_ObjectHideFlags: 0
@@ -10788,6 +10816,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2023640745959093136, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2031027376}
+    - targetCorrespondingSourceObject: {fileID: 2023640745959093136, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2031027381}
   m_SourcePrefab: {fileID: 100100000, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
 --- !u!4 &1056252927 stripped
 Transform:
@@ -19995,6 +20026,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2023640745959093136, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1912756331}
+    - targetCorrespondingSourceObject: {fileID: 2023640745959093136, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1912756336}
   m_SourcePrefab: {fileID: 100100000, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
 --- !u!4 &1912756323 stripped
 Transform:
@@ -20083,6 +20117,13 @@ MonoBehaviour:
     TransitionDuration: 0.25
     TriggerNameHash: -1300876850
     TransitionIndex: 2
+  - IsCrossFadeExit: 0
+    Layer: 0
+    OriginatingState: 753088835
+    DestinationState: -1366766848
+    TransitionDuration: 0
+    TriggerNameHash: -1366766848
+    TransitionIndex: 4
   AnimatorParameterEntries:
     ParameterEntries:
     - name: Speed
@@ -20105,7 +20146,25 @@ MonoBehaviour:
       NameHash: -1090111034
       Synchronize: 1
       ParameterType: 4
+    - name: UseItem
+      NameHash: -1366766848
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
+--- !u!114 &1912756336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1409499588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb7fed2f6bf43649ab1aba4c1980656, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnEvent
+  ShowTopMostFoldoutHeaderGroup: 1
+  spawnedObject: {fileID: 0}
 --- !u!1001 &1935701228
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21211,6 +21270,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2023640745959093136, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1975902895}
+    - targetCorrespondingSourceObject: {fileID: 2023640745959093136, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1975902900}
   m_SourcePrefab: {fileID: 100100000, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
 --- !u!4 &1975902887 stripped
 Transform:
@@ -21299,6 +21361,13 @@ MonoBehaviour:
     TransitionDuration: 0.25
     TriggerNameHash: -1300876850
     TransitionIndex: 2
+  - IsCrossFadeExit: 0
+    Layer: 0
+    OriginatingState: 753088835
+    DestinationState: -1366766848
+    TransitionDuration: 0
+    TriggerNameHash: -1366766848
+    TransitionIndex: 4
   AnimatorParameterEntries:
     ParameterEntries:
     - name: Speed
@@ -21321,7 +21390,25 @@ MonoBehaviour:
       NameHash: -1090111034
       Synchronize: 1
       ParameterType: 4
+    - name: UseItem
+      NameHash: -1366766848
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
+--- !u!114 &1975902900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 186748790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb7fed2f6bf43649ab1aba4c1980656, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnEvent
+  ShowTopMostFoldoutHeaderGroup: 1
+  spawnedObject: {fileID: 0}
 --- !u!1 &1982852426
 GameObject:
   m_ObjectHideFlags: 0
@@ -22230,6 +22317,13 @@ MonoBehaviour:
     TransitionDuration: 0.25
     TriggerNameHash: -1300876850
     TransitionIndex: 2
+  - IsCrossFadeExit: 0
+    Layer: 0
+    OriginatingState: 753088835
+    DestinationState: -1366766848
+    TransitionDuration: 0
+    TriggerNameHash: -1366766848
+    TransitionIndex: 4
   AnimatorParameterEntries:
     ParameterEntries:
     - name: Speed
@@ -22252,7 +22346,25 @@ MonoBehaviour:
       NameHash: -1090111034
       Synchronize: 1
       ParameterType: 4
+    - name: UseItem
+      NameHash: -1366766848
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
+--- !u!114 &2031027381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2031027368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb7fed2f6bf43649ab1aba4c1980656, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnEvent
+  ShowTopMostFoldoutHeaderGroup: 1
+  spawnedObject: {fileID: 0}
 --- !u!4 &2038767489 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 36874503143121731, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}

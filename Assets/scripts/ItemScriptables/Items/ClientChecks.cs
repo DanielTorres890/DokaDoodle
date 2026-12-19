@@ -52,6 +52,9 @@ public class ClientChecks : NetworkBehaviour
     private int currentPlayerLook;
     private int currentItemId;
     private int currentInvNumber;
+
+
+    public GameObject itemUsePrefab;
     public List<Action> turnEndActions;
     //im gonna be so fr this whole thingy i have going on with this class is some big buns and im sorry to anyone who looks at this
     //(the main issue is im doing wayyy to much in here in the worst ways possible
@@ -397,35 +400,57 @@ public class ClientChecks : NetworkBehaviour
 
 
         thisItem.PerformItemEffect(player, NetworkData.Instance.playerInventories[player][inventoryNum]);
+        if (thisItem.useClip)
+            SFXManager.Instance.PlaySFXSeperate(thisItem.useClip);
         displayText.lines.Clear();
 
-        
 
-        
-
+        GameObject item = Instantiate(itemUsePrefab);
+        item.GetComponent<SpriteRenderer>().sprite = thisItem.itemSprite;
+        GameObject currentStick = NetworkData.Instance.playerSticks[NetworkData.Instance.currentPlayer];
+        item.transform.parent = currentStick.transform;
+        var currentAnimator = currentStick.GetComponent<Animator>();
+        currentAnimator.Play("Default");
+        currentAnimator.SetTrigger("UseItem");
         displayText.lines.Add(thisItem.useText);
-        StartCoroutine(usedItem());
-        onItemUse.Invoke();
-        changeScript.ResetDisplay();
+        Tween.Delay(3f, delegate { DelayForUse(thisItem); });
 
     }
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
     public void ConfirmBuffRpc(int player, int itemId, int inventoryNum)
     {
-        
-        NetworkData.Instance.playerInventories[player][inventoryNum].database.GetItem[itemId].PerformItemEffect(player, NetworkData.Instance.playerInventories[player][inventoryNum]);
+
+        ItemBase thisItem = NetworkData.Instance.playerInventories[player][inventoryNum].database.GetItem[itemId];
+
+        thisItem.PerformItemEffect(player, NetworkData.Instance.playerInventories[player][inventoryNum]);
+        if (thisItem.useClip)
+            SFXManager.Instance.PlaySFXSeperate(thisItem.useClip);
+
         displayText.lines.Clear();
 
         
         inventoryVisuals.SetActive(false);
-        
 
-        displayText.lines.Add(NetworkData.Instance.playerInventories[player][inventoryNum].database.GetItem[itemId].useText);
-        StartCoroutine(usedItem());
+        GameObject item = Instantiate(itemUsePrefab);
+        item.GetComponent<SpriteRenderer>().sprite = thisItem.itemSprite;
+        GameObject currentStick = NetworkData.Instance.playerSticks[NetworkData.Instance.currentPlayer];
+        item.transform.parent = currentStick.transform;
+        var currentAnimator = currentStick.GetComponent<Animator>();
+        currentAnimator.Play("Default");
+        currentAnimator.SetTrigger("UseItem");
+        displayText.lines.Add(thisItem.useText);
+        Tween.Delay(3f, delegate { DelayForUse(thisItem); });
+    }
+
+    private void DelayForUse(ItemBase thisItem)
+    {
         
+        StartCoroutine(usedItem());
+
 
         onItemUse.Invoke();
         changeScript.ResetDisplay();
+
     }
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
     public void HealAllyDisplayRpc(int amount, string allyName)
