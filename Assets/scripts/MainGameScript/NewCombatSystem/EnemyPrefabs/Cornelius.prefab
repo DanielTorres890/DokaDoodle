@@ -553,6 +553,7 @@ MonoBehaviour:
   energyRegen: 1
   chargeDuration: 0
   visualsParent: {fileID: 7783637232694099151}
+  gettingHitSFX: {fileID: 0}
 --- !u!114 &-7284265792361973657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -710,6 +711,7 @@ MonoBehaviour:
   failedEscapeAmount: 1
   inKiteRange: 0
   avoiding: 0
+  wandering: 0
 --- !u!95 &491297887085645620
 Animator:
   serializedVersion: 7
@@ -1873,6 +1875,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cornelius
       objectReference: {fileID: 0}
+    - target: {fileID: 3157358841638816923, guid: 6e8bad71a12fd9149be6919a549ba50b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: e35cf5beaf322c143aada49ab766bfaa, type: 3}
     - target: {fileID: 3693884296992753835, guid: 6e8bad71a12fd9149be6919a549ba50b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.27067482
@@ -1913,6 +1919,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3920259118486529512, guid: 6e8bad71a12fd9149be6919a549ba50b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: e35cf5beaf322c143aada49ab766bfaa, type: 3}
+    - target: {fileID: 4039692243247199140, guid: 6e8bad71a12fd9149be6919a549ba50b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: e35cf5beaf322c143aada49ab766bfaa, type: 3}
+    - target: {fileID: 4376941434882425304, guid: 6e8bad71a12fd9149be6919a549ba50b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: e35cf5beaf322c143aada49ab766bfaa, type: 3}
+    - target: {fileID: 5654349396131174802, guid: 6e8bad71a12fd9149be6919a549ba50b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: e35cf5beaf322c143aada49ab766bfaa, type: 3}
+    - target: {fileID: 7940934433311105779, guid: 6e8bad71a12fd9149be6919a549ba50b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: e35cf5beaf322c143aada49ab766bfaa, type: 3}
+    - target: {fileID: 8934007490660373950, guid: 6e8bad71a12fd9149be6919a549ba50b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: e35cf5beaf322c143aada49ab766bfaa, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

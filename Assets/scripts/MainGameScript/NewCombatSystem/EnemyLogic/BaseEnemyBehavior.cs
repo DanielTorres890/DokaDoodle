@@ -127,7 +127,7 @@ public class BaseEnemyBehavior : NetworkBehaviour
             SetWalkingAnim(false);
             SetAttackingAnim(false);
             SetStartUpAnim(false);
-            if(!myManager.stats.isDead)
+            if(!myManager.stats.isDead && !rb.isKinematic)
             {
                 rb.linearVelocity = Vector3.zero;
             }

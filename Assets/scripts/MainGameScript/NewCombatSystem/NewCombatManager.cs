@@ -627,6 +627,12 @@ public class NewCombatManager : NetworkBehaviour
 
         Debug.Log("Count of party members 1" + cache.partyMembers.Count);
         List<int> deadPlayers = RemoveDeadEntities();
+        fightEndQueue = new List<Action>();
+        endBattleInfo.endEvent.RemoveAllListeners();
+        endBattleInfo.endEvent.AddListener(delegate { endBattleInfo.gameObject.SetActive(false); });
+        endBattleInfo.endEvent.AddListener(delegate { BattleEndEvents(); });
+        endBattleInfo.endEvent.AddListener(delegate { contributionsDisplay.gameObject.SetActive(false); });
+
         if (victor.stats is playerData)
         {
             playerData player = (playerData)victor.stats;
@@ -734,11 +740,7 @@ public class NewCombatManager : NetworkBehaviour
             //LEMME MAKE THIS REAL CLEAR I KNOW I COULD IMPLEMENT SOME KIND OF QUEUE BUT LORD THAT SOUNDS LIKE A LOT OF THINKING
             //AND ITS 4 AM AND IM TIRED ANDF THISLL DO FRICK U
 
-            fightEndQueue = new List<Action>();
-            endBattleInfo.endEvent.RemoveAllListeners();
-            endBattleInfo.endEvent.AddListener(delegate { endBattleInfo.gameObject.SetActive(false); });
-            endBattleInfo.endEvent.AddListener(delegate { BattleEndEvents(); });
-            endBattleInfo.endEvent.AddListener(delegate { contributionsDisplay.gameObject.SetActive(false); });
+            
             if (equippableItem)
             {
                 fightEndQueue.Add(delegate { equipButtons.gameObject.SetActive(true); });
@@ -853,6 +855,12 @@ public class NewCombatManager : NetworkBehaviour
         fightOver = true;
         Cursor.lockState = CursorLockMode.None;
         endBattleInfo.whoInControl = NetworkData.Instance.currentPlayer;
+        fightEndQueue = new List<Action>();
+        endBattleInfo.endEvent.RemoveAllListeners();
+        endBattleInfo.endEvent.AddListener(delegate { endBattleInfo.gameObject.SetActive(false); });
+        endBattleInfo.endEvent.AddListener(delegate { BattleEndEvents(); });
+        endBattleInfo.endEvent.AddListener(delegate { contributionsDisplay.gameObject.SetActive(false); });
+
         List<int> deadPlayers = RemoveDeadEntities(false);
         
         

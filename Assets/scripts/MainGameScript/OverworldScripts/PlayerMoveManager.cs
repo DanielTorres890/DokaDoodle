@@ -70,6 +70,7 @@ public class PlayerMoveManager : NetworkBehaviour
     private Coroutine activeRoutine;
 
     public LineRenderer walkingTrail;
+    public AudioClip walkNoise;
     public void Awake()
     {
         Instance = this;
@@ -285,13 +286,16 @@ public class PlayerMoveManager : NetworkBehaviour
 
     public void MovePlayer(InputAction.CallbackContext action)
     {
-        if(autoMoving) { return; }
+        if (!action.performed) { return; }
+        if (autoMoving) { return; }
         if (!canMove) { return; }
         if (cameraMove) { return; }
         //just as a note to self taken path defaults to your current tile being in there after a roll so its always at least 1
         if (takenPath.Count <= 1 && diceRoll <= 0) { return; };
 
         var direction = action.action.ReadValue<Vector2>();
+        if (direction == Vector2.zero) { return; }
+
         var curTile = mapTiles[NetworkData.Instance.players[NetworkData.Instance.currentPlayer].curTileId];
         var thisMapSpecial = MapTileSpecialEvents.Instance.mapTiles[mapNumber];
 
@@ -375,7 +379,7 @@ public class PlayerMoveManager : NetworkBehaviour
         SyncDiceRollServerRpc(diceRoll);
         ClientChecks.Instance.rollNum.text = diceRoll.ToString();
         StopAllCoroutines();
-        
+   
         PlayerMoverRpc(moveSpeed, NetworkData.Instance.players[NetworkData.Instance.currentPlayer].curTileId);
     }
 
@@ -420,8 +424,12 @@ public class PlayerMoveManager : NetworkBehaviour
         {
             StopCoroutine(activeRoutine);
         }
+        Debug.Log("This got called twice but from whom? ");
+        if (walkNoise)
+            SFXManager.Instance.PlaySFXSeperate(walkNoise);
+        else
+            Debug.Log("I should have a walk noise");
 
-      
         activeRoutine = StartCoroutine(playerMover(speed, tildid));
     }
 

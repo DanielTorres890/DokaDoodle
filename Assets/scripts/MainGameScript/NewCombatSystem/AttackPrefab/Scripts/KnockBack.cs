@@ -5,9 +5,11 @@ using UnityEngine;
 
 public class KnockBack : RangedAbility
 {
-    [Tooltip("Relative to the ability itself")]
+    [Tooltip("Relative to the ability or caster")]
     public Vector3 knockbackDirection;
 
+    [Tooltip("True = knocksback towards owner, False = knockback towards the ability")]
+    public bool towardsOwner = false;
     public override void OnTriggerEnter(Collider other)
     {
         if (!IsServer || other.gameObject == owner) { return; }
@@ -26,9 +28,24 @@ public class KnockBack : RangedAbility
             }
             if (isEntity)
             {
-                transform.LookAt(other.transform);
-                Vector3 relativeKnockback = transform.TransformDirection(knockbackDirection);
-                GetKnockedBackRpc(relativeKnockback ,hitby, RpcTarget.Single(other.transform.GetComponent<NetworkObject>().OwnerClientId, RpcTargetUse.Temp));
+                
+                Vector3 relativeKnockback = Vector3.zero;
+                if(!towardsOwner)
+                {
+                    Quaternion oldRotation = transform.rotation;
+                    transform.LookAt(other.transform);
+                    relativeKnockback = transform.TransformDirection(knockbackDirection);
+                    transform.rotation = oldRotation;
+                }
+                else
+                {
+                    Quaternion oldRotation = owner.transform.rotation;
+                    owner.transform.LookAt(other.transform);
+                    relativeKnockback = owner.transform.TransformDirection(knockbackDirection);
+                    owner.transform.rotation = oldRotation;
+                }
+                     
+                GetKnockedBackRpc(relativeKnockback, hitby, RpcTarget.Single(other.transform.GetComponent<NetworkObject>().OwnerClientId, RpcTargetUse.Temp));
             }
         }
         
@@ -42,6 +59,7 @@ public class KnockBack : RangedAbility
         {
             var rigid = entity.GetComponent<Rigidbody>();
             rigid.isKinematic = false;
+            rigid.linearVelocity = Vector3.zero;
             rigid.AddForce(knockBack, ForceMode.Impulse);
             
             Debug.Log("Am i getting knocked back? " + knockBack);

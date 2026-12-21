@@ -55,6 +55,7 @@ public class ClientChecks : NetworkBehaviour
 
 
     public GameObject itemUsePrefab;
+    public AudioClip itemUseClip;
     public List<Action> turnEndActions;
     //im gonna be so fr this whole thingy i have going on with this class is some big buns and im sorry to anyone who looks at this
     //(the main issue is im doing wayyy to much in here in the worst ways possible
@@ -400,11 +401,11 @@ public class ClientChecks : NetworkBehaviour
 
 
         thisItem.PerformItemEffect(player, NetworkData.Instance.playerInventories[player][inventoryNum]);
-        if (thisItem.useClip)
-            SFXManager.Instance.PlaySFXSeperate(thisItem.useClip);
+        
         displayText.lines.Clear();
 
 
+        Tween.Delay(.5f, delegate { SFXManager.Instance.PlaySFXSeperate(itemUseClip); });
         GameObject item = Instantiate(itemUsePrefab);
         item.GetComponent<SpriteRenderer>().sprite = thisItem.itemSprite;
         GameObject currentStick = NetworkData.Instance.playerSticks[NetworkData.Instance.currentPlayer];
@@ -423,14 +424,14 @@ public class ClientChecks : NetworkBehaviour
         ItemBase thisItem = NetworkData.Instance.playerInventories[player][inventoryNum].database.GetItem[itemId];
 
         thisItem.PerformItemEffect(player, NetworkData.Instance.playerInventories[player][inventoryNum]);
-        if (thisItem.useClip)
-            SFXManager.Instance.PlaySFXSeperate(thisItem.useClip);
+        
 
         displayText.lines.Clear();
 
         
         inventoryVisuals.SetActive(false);
 
+        Tween.Delay(.5f, delegate { SFXManager.Instance.PlaySFXSeperate(itemUseClip); });
         GameObject item = Instantiate(itemUsePrefab);
         item.GetComponent<SpriteRenderer>().sprite = thisItem.itemSprite;
         GameObject currentStick = NetworkData.Instance.playerSticks[NetworkData.Instance.currentPlayer];
@@ -447,7 +448,8 @@ public class ClientChecks : NetworkBehaviour
         
         StartCoroutine(usedItem());
 
-
+        if (thisItem.useClip)
+            SFXManager.Instance.PlaySFXSeperate(thisItem.useClip);
         onItemUse.Invoke();
         changeScript.ResetDisplay();
 

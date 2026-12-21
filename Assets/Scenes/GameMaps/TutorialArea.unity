@@ -1607,6 +1607,7 @@ MonoBehaviour:
   AllyDistance: 0.5
   orderedEnemies: []
   walkingTrail: {fileID: 0}
+  walkNoise: {fileID: 8300000, guid: 9ed7ef0fb4c47764ba07596e66450d9d, type: 3}
 --- !u!4 &361615209
 Transform:
   m_ObjectHideFlags: 0
@@ -9654,7 +9655,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1883014145887561916, guid: e7bdf0b1e8cebf74d9207b55aad5ea0e, type: 3}
       propertyPath: enemies.Array.data[1].weight
-      value: 25555
+      value: 9999
       objectReference: {fileID: 0}
     - target: {fileID: 1883014145887561916, guid: e7bdf0b1e8cebf74d9207b55aad5ea0e, type: 3}
       propertyPath: enemies.Array.data[2].weight
@@ -9675,7 +9676,7 @@ PrefabInstance:
     - target: {fileID: 1883014145887561916, guid: e7bdf0b1e8cebf74d9207b55aad5ea0e, type: 3}
       propertyPath: enemies.Array.data[1].encounter
       value: 
-      objectReference: {fileID: 11400000, guid: 38fedf6230845c54693ec17e95caa5b8, type: 2}
+      objectReference: {fileID: 11400000, guid: b92820d4707920d4babfb52ffe34ed4f, type: 2}
     - target: {fileID: 1883014145887561916, guid: e7bdf0b1e8cebf74d9207b55aad5ea0e, type: 3}
       propertyPath: enemies.Array.data[2].encounter
       value: 
