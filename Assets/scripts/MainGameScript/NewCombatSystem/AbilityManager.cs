@@ -190,9 +190,9 @@ public class AbilityManager : NetworkBehaviour
         
         if (stateDuration <= 0 && combatantstate != combatantStates.Free) //time for state to progress
         {
-            if(combatantstate == combatantStates.Attacking || combatantstate == combatantStates.AttackingFree) { combatantstate = combatantStates.Endlag; } //checking if the attack has active time IE dash attack
+            //if(combatantstate == combatantStates.Attacking || combatantstate == combatantStates.AttackingFree) { combatantstate = combatantStates.Endlag; } //checking if the attack has active time IE dash attack
 
-            else if (currentAttack != null && InStartUp())
+            if (currentAttack != null && InStartUp())
             {
 
                 /* if(stats is EnemyCombat) // this existed to check enemies since for some reason they were acting weird
@@ -221,9 +221,9 @@ public class AbilityManager : NetworkBehaviour
                 stateManager[currentAttack].cooldown = currentAttack.cooldown;
                 
             }
-            else if (combatantstate == combatantStates.Attacking)
+            else if (combatantstate == combatantStates.Attacking || combatantstate == combatantStates.AttackingFree)
             {
-                currentAttack = null;
+                
                 combatantstate = combatantStates.Endlag;
                 stateDuration = currentAttack.endLag;
                 onEndAttack.Invoke();

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   description: You don't have a weapon so you gotta swing
   attackName: Punch
-  startUp: 0.4
-  attackDuration: 0
+  startUp: 0.35
+  attackDuration: 0.05
   endLag: 0
   startCooldown: 0
   cooldown: 0.1
@@ -30,7 +30,7 @@ MonoBehaviour:
   dmgPotencyEffect: 2
   sizePotencyEffect: 2
   stateToBe: 1
-  attackState: 4
+  attackState: 5
   chargeable: 0
   attackPrefab: {fileID: 2566779757777240371, guid: 11e466750e8adef42bf9c4938d0ce96a, type: 3}
   startUpPrefab: {fileID: 0}

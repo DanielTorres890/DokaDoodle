@@ -526,6 +526,7 @@ GameObject:
   - component: {fileID: 8695543771099290480}
   - component: {fileID: 9141614514874977917}
   - component: {fileID: 5517832555536895944}
+  - component: {fileID: 7897942861075526748}
   m_Layer: 6
   m_Name: playerCombatant 1
   m_TagString: damageable
@@ -934,7 +935,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
-  combatantstate: 5
+  combatantstate: 6
   stateDuration: 0
   currentAttack: {fileID: 0}
   nameText: {fileID: 5664443472795612315}
@@ -1364,6 +1365,58 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnEvent
   ShowTopMostFoldoutHeaderGroup: 1
   spawnedObject: {fileID: 0}
+--- !u!114 &7897942861075526748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305626960793455896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkAnimatorExpanded: 0
+  AuthorityMode: 1
+  m_Animator: {fileID: -4163339753683397056}
+  TransitionStateInfoList: []
+  AnimatorParameterEntries:
+    ParameterEntries:
+    - name: Walking
+      NameHash: 1744665739
+      Synchronize: 1
+      ParameterType: 4
+    - name: Attacking
+      NameHash: -2123461723
+      Synchronize: 1
+      ParameterType: 4
+    - name: AnimationSpeed
+      NameHash: -861403450
+      Synchronize: 1
+      ParameterType: 1
+    - name: StartUp
+      NameHash: -1095283256
+      Synchronize: 1
+      ParameterType: 4
+    - name: Victory
+      NameHash: -1090111034
+      Synchronize: 1
+      ParameterType: 4
+    - name: Dashing
+      NameHash: -1043442331
+      Synchronize: 1
+      ParameterType: 4
+    - name: VerticalDirection
+      NameHash: -330024648
+      Synchronize: 1
+      ParameterType: 1
+    - name: HorizontalDirection
+      NameHash: -1277717585
+      Synchronize: 1
+      ParameterType: 1
+  AnimatorParametersExpanded: 0
 --- !u!1 &1882975009477618213
 GameObject:
   m_ObjectHideFlags: 0
