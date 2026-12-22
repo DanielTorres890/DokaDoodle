@@ -915,6 +915,7 @@ public class NewCombatManager : NetworkBehaviour
             {
                 deadPlayer.Add(tilereadCache.players[i]);
                 NetworkData.Instance.players[tilereadCache.players[i]].death(1);
+                
 
             }
             else
@@ -929,12 +930,13 @@ public class NewCombatManager : NetworkBehaviour
                 }
             }
         }
-
+        Debug.Log("Was the party member not here? " + tilereadCache.partyMembers.Count);
         for (int i = tilereadCache.partyMembers.Count - 1; i >= 0; i--)
         {
 
             if (tilereadCache.partyMembers[i].isDead)
             {
+                Debug.Log("This party member should've died ");
                 tilereadCache.partyMembers[i].Die();
 
             }

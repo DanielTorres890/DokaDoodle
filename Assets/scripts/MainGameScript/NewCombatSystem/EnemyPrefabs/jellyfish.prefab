@@ -368,10 +368,11 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     stunImmune: 0
+    resistDeath: 0
     attacks: []
     defenses:
     - {fileID: 0}
-  combatantstate: 0
+  combatantstate: 6
   stateDuration: 0
   currentAttack: {fileID: 0}
   nameText: {fileID: 7247024034764824217}
@@ -443,6 +444,7 @@ MonoBehaviour:
   energyRegen: 1
   chargeDuration: 0
   visualsParent: {fileID: 4165645849881084928}
+  gettingHitSFX: {fileID: 0}
 --- !u!114 &-7284265792361973657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -589,6 +591,7 @@ MonoBehaviour:
   releaseTimer: 0
   timeToHold: 0
   baseMoveSpeed: 1
+  distanceToGround: 1
   rb: {fileID: 0}
   source: {fileID: 0}
 --- !u!95 &-2458163416096458169

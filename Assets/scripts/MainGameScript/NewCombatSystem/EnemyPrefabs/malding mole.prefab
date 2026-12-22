@@ -1505,9 +1505,11 @@ MonoBehaviour:
     onStatusProgress:
       m_PersistentCalls:
         m_Calls: []
+    stunImmune: 0
+    resistDeath: 0
     attacks: []
     defenses: []
-  combatantstate: 5
+  combatantstate: 6
   stateDuration: 0
   currentAttack: {fileID: 0}
   nameText: {fileID: 3739204426491887481}
@@ -1591,6 +1593,7 @@ MonoBehaviour:
   energyRegen: 1
   chargeDuration: 0
   visualsParent: {fileID: 4234596520671586987}
+  gettingHitSFX: {fileID: 0}
 --- !u!114 &-7284265792361973657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1730,6 +1733,7 @@ MonoBehaviour:
   animator: {fileID: 0}
   overrideController: {fileID: 0}
   walkingAnimation: {fileID: 7400000, guid: ffeeadf3641321749b44105aa0a2caf9, type: 2}
+  walkingAnimSpeed: 1
   victoryAnimation: {fileID: 7400000, guid: acf3ca9e5a6cb554889c6bc115dafbc1, type: 2}
   attackAnimations:
   - startUp: {fileID: 7400000, guid: 77b0346dafdaebe4daaa4a8d65f8d2e1, type: 2}
@@ -1744,6 +1748,7 @@ MonoBehaviour:
   releaseTimer: 0
   timeToHold: 0
   baseMoveSpeed: 4
+  distanceToGround: 1
   rb: {fileID: 0}
   source: {fileID: 0}
 --- !u!95 &7378447743338620645

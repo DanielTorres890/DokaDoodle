@@ -206,12 +206,21 @@ public class playerData : EntityStats
         }
         this.stats[Attributes.Health] = 0;
         
+        
+
         if (backToBase)
         {
 
             
            TeleportPlayer(this.playerSpawnMap, this.playerSpawnTile);
 
+        }
+        for (int i = 0; i < partyMembers.Count; i++)
+        {
+            if (partyMembers[i].boardMovementState == PlayerFollowingStates.WithOwner)
+            {
+                partyMembers[i].Die();
+            }
         }
 
         if (turnsDead == -1)
