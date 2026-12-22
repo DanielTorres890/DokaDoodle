@@ -67,10 +67,10 @@ public abstract class AbilityBase : NetworkBehaviour
             fx.transform.position = transform.position;
             fx.transform.localScale = transform.localScale;
             fx.GetComponent<NetworkObject>().Spawn();
-            Debug.Log("But what is it here bru " + hitEntities.Count);
+            
             if(hitEntities.Count > 0)
             {
-                Debug.Log("I found someone else ");
+               
                 fx.transform.position = hitEntities[0].transform.position;
             }
         }

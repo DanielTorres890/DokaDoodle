@@ -550,21 +550,38 @@ public class NetworkData : NetworkBehaviour, IDataPersistance
     public void startGame()
     {
 
-        
-        for (int i = 0; i < playerCount + 1; i++)
+        if(!LoadedIn)
         {
-            
-            bool ready = readyPlayers[i];
-            if (!ready) { return; }
+            for (int i = 0; i < playerCount + 1; i++)
+            {
+
+                bool ready = readyPlayers[i];
+                if (!ready) { return; }
+
+            }
+            if (IsHost)
+            {
+                for (int i = players.Count - 1; i >= playerCount + 1; i--)
+                {
+                    fillPlayerServerRpc(i);
+                }
+            }
 
         }
-        if(IsHost)
+        
+
+        
+        if (LoadedIn)
         {
-            for(int i = players.Count - 1; i >= playerCount + 1; i--)
+            for (int i = 0; i < players.Count; i++)
             {
-                fillPlayerServerRpc(i);
+
+                bool ready = readyPlayers[i];
+                if (!ready) { return; }
+
             }
         }
+
         if(!started)
         {
             started = true;
@@ -594,8 +611,9 @@ public class NetworkData : NetworkBehaviour, IDataPersistance
             DCPlayerRpc(NetworkManager.Singleton.LocalClientId);
         else
         {
+            
             NetworkManager.Singleton.Shutdown();
-            SceneManager.LoadScene("MainMenu");
+            OnClientDisconnected(0);
         }
             
         

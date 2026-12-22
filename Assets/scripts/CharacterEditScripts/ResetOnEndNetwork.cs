@@ -7,15 +7,24 @@ public class ResetOnEndNetwork : NetworkBehaviour
     {
       
         NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
+
     }
 
 
     private void OnClientDisconnected(ulong clientId)
     {
-    
-        NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+        
+        
+       
+        
+        Debug.Log("i saw that " + clientId + " tried to dc ");
         if(NetworkManager.Singleton.LocalClientId == clientId && gameObject)
-        Destroy(gameObject);
+        {
+            NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+            Debug.Log("Did I " + gameObject.name + " try to destroy? ");
+            Destroy(gameObject);
+        }
+        
 
     }
     

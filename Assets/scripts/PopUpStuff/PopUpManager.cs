@@ -31,7 +31,7 @@ public class PopUpManager : MonoBehaviour, IDataPersistance
         if (seenPopUpIds.Contains(popUpId) && !repeating) { return; }
         if(perPlayer && NetworkData.Instance.GetCurrentPlayer().seenPopups.Contains(popUpId)) { return; }
 
-        Debug.Log("Which pop up am i zooing " +  popUpId);
+        
         currentPopUp = PopUpDatabase.GetItem[popUpId];
         seenPopUpIds.Add(popUpId);
 

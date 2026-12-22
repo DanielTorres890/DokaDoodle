@@ -23,6 +23,7 @@ public class UnityRelay : MonoBehaviour
     [SerializeField] private Button submitCode;
     [SerializeField] private GameObject editor;
     [SerializeField] private GameObject characterPreview;
+    [SerializeField] private GameObject mainMenuCanvas;
     private async void Start()
     {
         joinCodeInput.onEndEdit.AddListener(JoinRelay);
@@ -35,10 +36,15 @@ public class UnityRelay : MonoBehaviour
             AuthenticationService.Instance.SignedIn += () =>
             {
                 Debug.Log("Signed In " + AuthenticationService.Instance.PlayerId);
+
             };
+            mainMenuCanvas.SetActive(true);
             await AuthenticationService.Instance.SignInAnonymouslyAsync();
         }
-        
+        else
+        {
+            mainMenuCanvas.SetActive(true);
+        }
         
         
     }
@@ -88,15 +94,15 @@ public class UnityRelay : MonoBehaviour
 
                     if (NetworkData.Instance.LoadedIn)
                         characterPreview.SetActive(true);
-                  
 
+                    joinCodeTextLoaded.text = joinCode;
+                    joinCodeInput.gameObject.SetActive(false);
+                    joinCodeText.text = joinCode;
             }
 
 
             //editor.SetActive(true);
-            joinCodeTextLoaded.text =  joinCode;
-            joinCodeInput.gameObject.SetActive(false);
-            joinCodeText.text =  joinCode;
+            
         }
         catch (RelayServiceException e)
         {

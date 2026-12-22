@@ -424,7 +424,7 @@ public class PlayerMoveManager : NetworkBehaviour
         {
             StopCoroutine(activeRoutine);
         }
-        Debug.Log("This got called twice but from whom? ");
+        
         if (walkNoise)
             SFXManager.Instance.PlaySFXSeperate(walkNoise);
         else
