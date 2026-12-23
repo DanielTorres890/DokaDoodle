@@ -253,7 +253,7 @@ public class CombatantMovement : NetworkBehaviour
         
         if (!abilityManager.CanMove())
         {
-            Debug.Log("was i somehow here? ");
+          
             transform.eulerAngles = new Vector3(transform.eulerAngles.x, transform.eulerAngles.y, 0f);
             transform.Rotate(new Vector3(playerCam.transform.parent.localEulerAngles.x, 0, 0));
             playerCam.transform.parent.transform.localRotation = Quaternion.identity;
@@ -330,7 +330,7 @@ public class CombatantMovement : NetworkBehaviour
         if (!abilityManager.CanMove() )
         {
 
-            Debug.Log("Or this one? ");
+           
             transform.eulerAngles = new Vector3(transform.eulerAngles.x, transform.eulerAngles.y, 0f);
 
             transform.Rotate(new Vector3(-look.y * sensitivy, look.x * sensitivy, 0) * SettingsManager.instance.mouseSense);

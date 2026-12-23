@@ -92,9 +92,9 @@ public abstract class AttackBase : ScriptableObject
         
             attack.transform.rotation = caster.transform.rotation;
         }
-           
-        attack.transform.localScale = ablitySize;
         
+        attack.transform.localScale = ablitySize;
+      
         var info = attack.GetComponent<AbilityBase>();
 
         info.owner = caster;
@@ -119,10 +119,11 @@ public abstract class AttackBase : ScriptableObject
      
 
         attack.transform.position = whereiscaster +  Quaternion.Euler(casterLooking) * offset;
+        Debug.Log("What rotation was I given? " + casterLooking);
         if (!lockRotation)
         {
-           
-            attack.transform.rotation = caster.transform.rotation;
+
+            attack.transform.localEulerAngles = casterLooking;
         }
 
         attack.transform.localScale = Mathf.Clamp(ChargeMultiplier(manager.stats, chargedDuration) * (maxChargeSizeBuff - 1) + 1, 1, 99999) * ablitySize;

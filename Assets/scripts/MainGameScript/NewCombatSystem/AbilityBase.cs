@@ -33,6 +33,7 @@ public abstract class AbilityBase : NetworkBehaviour
     public bool continuousDamage;
     public float damageFrequency;
     private float damageTimer = 0;
+    private Vector3 previousEulers;
     
     private void Awake()
     {
@@ -47,7 +48,10 @@ public abstract class AbilityBase : NetworkBehaviour
         NewCombatManager.instance.onCombatEnd.AddListener(delegate { Destroy(gameObject); });
         if (attackInfo.parentToPlayer)
         {
-            
+
+            previousEulers = transform.eulerAngles;
+            Debug.Log("Which eulers did i pick up here? " + previousEulers);
+            Debug.Log("What position did i grab? " + transform.position);
             NetworkObject.TrySetParent(owner);
         }
             
@@ -207,6 +211,10 @@ public abstract class AbilityBase : NetworkBehaviour
         {
             Destroy(gameObject);
 
+        }
+        if (attackInfo.parentToPlayer)
+        {
+            transform.eulerAngles = previousEulers;
         }
         lifetimer += Time.deltaTime;
 

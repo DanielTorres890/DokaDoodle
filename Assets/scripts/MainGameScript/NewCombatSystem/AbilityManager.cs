@@ -201,11 +201,6 @@ public class AbilityManager : NetworkBehaviour
                  }*/
                 DestroyStartUpFabRpc();
                 spawnedAttack = currentAttack.WeaponEffect(gameObject);
-
-                
-                
-
-                
                 PerformAttackRpc(GetCurrentAtkNum(), NetworkManager.Singleton.LocalTime.TimeAsFloat, gameObject.transform.position,spawnedAttack.transform.eulerAngles, rayer.origin,rayer.direction);
                 
                 stateDuration = currentAttack.attackDuration;
