@@ -158,7 +158,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 687588119}
-  - {fileID: 584821465}
   - {fileID: 1702864210}
   - {fileID: 887606565}
   - {fileID: 1784387894}
@@ -302,11 +301,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1305365856}
-  m_Father: {fileID: 556294943}
+  m_Father: {fileID: 887606565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 5.8806686, y: -90.24358}
+  m_AnchoredPosition: {x: -41.11931, y: -153.44357}
   m_SizeDelta: {x: 739.0657, y: 93.1387}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &584821466
@@ -1019,6 +1018,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 584821465}
   - {fileID: 1251021819}
   - {fileID: 118997203}
   m_Father: {fileID: 556294943}
@@ -2681,6 +2681,7 @@ MonoBehaviour:
   MainMenu: {fileID: 887606564}
   RestMenu: {fileID: 1784387893}
   textObject: {fileID: 584821464}
+  events: []
 --- !u!1 &1784387893
 GameObject:
   m_ObjectHideFlags: 0

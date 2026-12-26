@@ -71,6 +71,9 @@ public class PlayerMoveManager : NetworkBehaviour
 
     public LineRenderer walkingTrail;
     public AudioClip walkNoise;
+
+    public Vector3 finderMinPositions = new Vector3(-100, 0, -100);
+    public Vector3 finderMaxPositions = new Vector3(100, 0, 100);
     public void Awake()
     {
         Instance = this;
@@ -557,7 +560,58 @@ public class PlayerMoveManager : NetworkBehaviour
                 player.TeleportPlayer(player.curMap, player.curTileId);
             }
         }
+        else if(MapTileSpecialEvents.Instance.mapTiles[PlayerMoveManager.Instance.mapNumber].Length < mapTiles.Count)
+        {
+            SpecialTileEventHold[] previousData = MapTileSpecialEvents.Instance.mapTiles[PlayerMoveManager.Instance.mapNumber];
+            SpecialTileEventHold[] tempHold = new SpecialTileEventHold[PlayerMoveManager.Instance.mapTiles.Count];
 
+            for(int i = 0; i < previousData.Length; i++)
+            {
+                tempHold[i] = previousData[i];
+            }
+            for(int i = previousData.Length; i < PlayerMoveManager.Instance.mapTiles.Count; i++)
+            {
+
+                tempHold[i] = new SpecialTileEventHold
+                {
+                    battleArea = PlayerMoveManager.Instance.mapTiles[i].battleEnvironment
+                };
+
+
+                var thisTile = tempHold[i];
+                thisTile.passable = Instance.mapTiles[i].initiallyPassable;
+
+                if (mapNumber == 0 && i == 0)
+                {
+
+                    for (int j = 0; j < NetworkData.Instance.maxPlayers; j++)
+                    {
+                        thisTile.players.Add(j);
+                    }
+                }
+                //id like to say that im not super happy about this but things are getting messy
+                //they NEED to know their town id right away otherwise its really unintuitive
+                if (Instance.mapTiles[i].defaultTileEnemies)
+                {
+                    foreach (var enemy in Instance.mapTiles[i].defaultTileEnemies.enemies)
+                    {
+                        var enemystats = new EnemyCombat(enemy);
+                        enemystats.persistant = true;
+                        thisTile.tileEnemy.Add(enemystats);
+                    }
+                }
+
+                if (PlayerMoveManager.Instance.mapTiles[i] is TownTile)
+                {
+                    thisTile.townId = NetworkData.Instance.TownInfoDataBase.GetId[(PlayerMoveManager.Instance.mapTiles[i] as TownTile).Info];
+                }
+                else
+                {
+                    thisTile.townId = -1;
+                }
+                MapTileSpecialEvents.Instance.mapTiles[PlayerMoveManager.Instance.mapNumber] = tempHold;
+            }
+        }
        
 
     }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Net.Mail;
 using Unity.Netcode;
@@ -11,10 +12,36 @@ public class CastleEventManager : NetworkBehaviour
 
     public GameObject textObject;
 
+    public CastleActionsWrapper[] events;
+    
+
     void Start()
     {
         NetworkData.Instance.GetCurrentPlayer().playerSpawnTile = NetworkData.Instance.GetCurrentPlayer().curTileId;
         NetworkData.Instance.GetCurrentPlayer().playerSpawnMap = NetworkData.Instance.GetCurrentPlayer().curMap;
+        if(events == null) { return; }
+        for(int i = 0; i < events.Length; i++)
+        {
+            bool conditionsMet = true;
+
+            foreach(var condition in events[i].conditions)
+            {
+                if (!condition.CanBeginQuest())
+                {
+                    conditionsMet = false;
+                }
+            }
+            if(conditionsMet)
+            {
+                TileEventManager.Instance.dialogueScript.lines = new List<string>(events[i].dialogue);
+                TileEventManager.Instance.dialogueScript.gameObject.SetActive(true);
+                TileEventManager.Instance.dialogueScript.endEvent.AddListener(delegate { MainMenu.SetActive(true); });
+                TileEventManager.Instance.dialogueScript.startDialogue();
+                MainMenu.SetActive(false);
+                break;
+            }
+
+        }
     }
 
     // Update is called once per frame
@@ -106,4 +133,12 @@ public class CastleEventManager : NetworkBehaviour
 
         TileEventManager.Instance.EndEvent();
     }
+}
+
+[System.Serializable]
+public class CastleActionsWrapper
+{
+    public QuestCondition[] conditions;
+    public List<string> dialogue;
+
 }

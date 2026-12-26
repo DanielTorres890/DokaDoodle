@@ -27,7 +27,7 @@ public class FreeMover : NetworkBehaviour
     public Vector3 followOffset;
 
 
-    public Vector3 minPositions, maxPositions;
+    //public Vector3 minPositions, maxPositions;
 
     private Vector3 oldpos;
     public void Awake()
@@ -58,9 +58,9 @@ public class FreeMover : NetworkBehaviour
 
         transform.position += new Vector3(move.x * speed,0,move.y * speed) * Time.deltaTime;
         
-        if(transform.position.x < minPositions.x || transform.position.x > maxPositions.x) { transform.position -= new Vector3(move.x * speed, 0, move.y * speed) * Time.deltaTime; }
+        if(transform.position.x < PlayerMoveManager.Instance.finderMinPositions.x || transform.position.x > PlayerMoveManager.Instance.finderMaxPositions.x) { transform.position -= new Vector3(move.x * speed, 0, move.y * speed) * Time.deltaTime; }
 
-        if (transform.position.z < minPositions.z || transform.position.z > maxPositions.z) { transform.position -= new Vector3(move.x * speed, 0, move.y * speed) * Time.deltaTime; }
+        if (transform.position.z < PlayerMoveManager.Instance.finderMinPositions.z || transform.position.z > PlayerMoveManager.Instance.finderMaxPositions.z) { transform.position -= new Vector3(move.x * speed, 0, move.y * speed) * Time.deltaTime; }
 
 
         if (Vector3.Distance(transform.position,oldpos) > needToMove)
