@@ -4,16 +4,24 @@ using UnityEngine;
 public class EventOccuring : QuestCondition
 {
     public WorldEventBase eventToCheck;
-   
+
+    [Tooltip("True = Quest not completed")]
+    public bool invert = false;
+
     public override bool CanBeginQuest()
     {
+        bool canBegin = false;
         foreach(var worldEvent in WorldEventManager.Instance.activeWorldEvents)
         {
             if(worldEvent.eventId == WorldEventManager.Instance.worldDatabase.GetId[eventToCheck])
             {
-                return true;
+                canBegin = true;
             }
         }
-        return false;
+        if (invert)
+        {
+            canBegin = !canBegin;
+        }
+        return canBegin;
     }
 }

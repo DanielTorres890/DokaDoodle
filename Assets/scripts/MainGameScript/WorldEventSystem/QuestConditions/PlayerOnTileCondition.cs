@@ -11,6 +11,8 @@ public class PlayerOnTileCondition : QuestCondition
         if (MapTileSpecialEvents.Instance.mapTiles[mapId] == null) { return  false; }
         if (MapTileSpecialEvents.Instance.mapTiles[mapId][tileId] == null) { return false; }
 
+        if (MapTileSpecialEvents.Instance.mapTiles[mapId][tileId].players.Count <= 0) { return false; }
+
         return true;
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net.Mail;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class CastleEventManager : NetworkBehaviour
 {
@@ -35,7 +36,13 @@ public class CastleEventManager : NetworkBehaviour
             {
                 TileEventManager.Instance.dialogueScript.lines = new List<string>(events[i].dialogue);
                 TileEventManager.Instance.dialogueScript.gameObject.SetActive(true);
-                TileEventManager.Instance.dialogueScript.endEvent.AddListener(delegate { MainMenu.SetActive(true); });
+                UnityAction quickEvent = delegate
+                {
+                    MainMenu.SetActive(true);
+                };
+
+                TileEventManager.Instance.dialogueScript.endEvent.AddListener(quickEvent);
+                TileEventManager.Instance.dialogueScript.endEvent.AddListener(delegate { TileEventManager.Instance.dialogueScript.endEvent.RemoveListener(quickEvent); });
                 TileEventManager.Instance.dialogueScript.startDialogue();
                 MainMenu.SetActive(false);
                 break;
