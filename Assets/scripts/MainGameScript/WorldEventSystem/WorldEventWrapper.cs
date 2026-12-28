@@ -17,7 +17,7 @@ public class WorldEventWrapper
         turnsPassed++;
         var thisEvent = WorldEventManager.Instance.worldDatabase.GetItem[eventId];
         //passes the number of days instead of turns
-        if (thisEvent.Condition(turnsPassed / NetworkData.Instance.maxPlayers)) //maybe just pass it the wrapper instead of turns ?
+        if (thisEvent.Condition(turnsPassed / NetworkData.Instance.maxPlayers) && !WorldEventManager.Instance.eventsToDeactivate.Contains(thisEvent)) //maybe just pass it the wrapper instead of turns ?
         {
             WorldEventManager.Instance.eventsToDeactivate.Add(thisEvent);
             if(thisEvent.MainQuestCondition != null) { WorldEventManager.Instance.completeWorldEvents.Add(thisEvent); }

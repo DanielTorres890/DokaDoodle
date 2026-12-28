@@ -38,7 +38,6 @@ public class ClientChecks : NetworkBehaviour
     public UnityEvent onItemUse;//i'd like to say that im not that happy about whats going on here but this has to be better than updating stat UI every frame
     public UnityEvent onClassAbilityUse;
     public UnityEvent<int> onEventActivate;
-
     public Image worldEventImage;
     private bool loadedIn = false;
 
@@ -166,8 +165,6 @@ public class ClientChecks : NetworkBehaviour
     private void Awake()
     {
         
-
-        onRoundStart = new UnityEvent();
         if (Instance == null)
         {
             Instance = this;
@@ -218,6 +215,7 @@ public class ClientChecks : NetworkBehaviour
         bool rumble = false;
         NetworkData.Instance.players[NetworkData.Instance.currentPlayer].progressDeath();
         //at some point im probably gonna have to make this a different event but frick u
+        Debug.Log("I invoked here what happened " + onRoundStart);
         onRoundStart.Invoke();
         if (NetworkData.Instance.IsAllowed())
         {
