@@ -3517,6 +3517,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: aafae79c16d68a347acbe1b7ae424f6a, type: 3}
     - target: {fileID: 4935211214664358471, guid: 2eac17a76b75f414193ce2b085d8c768, type: 3}
+      propertyPath: forceRoll
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4935211214664358471, guid: 2eac17a76b75f414193ce2b085d8c768, type: 3}
       propertyPath: mapNumber
       value: 0
       objectReference: {fileID: 0}
@@ -3524,6 +3528,10 @@ PrefabInstance:
       propertyPath: playerCam
       value: 
       objectReference: {fileID: 1333493769}
+    - target: {fileID: 4935211214664358471, guid: 2eac17a76b75f414193ce2b085d8c768, type: 3}
+      propertyPath: forcedRollNum
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4935211214664358471, guid: 2eac17a76b75f414193ce2b085d8c768, type: 3}
       propertyPath: mapTileParent
       value: 
@@ -9204,7 +9212,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1883014145887561916, guid: e7bdf0b1e8cebf74d9207b55aad5ea0e, type: 3}
       propertyPath: enemies.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1883014145887561916, guid: e7bdf0b1e8cebf74d9207b55aad5ea0e, type: 3}
       propertyPath: 'enemies.Array.data[0]'
@@ -9224,7 +9232,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1883014145887561916, guid: e7bdf0b1e8cebf74d9207b55aad5ea0e, type: 3}
       propertyPath: enemies.Array.data[1].weight
-      value: 9999
+      value: 25555
       objectReference: {fileID: 0}
     - target: {fileID: 1883014145887561916, guid: e7bdf0b1e8cebf74d9207b55aad5ea0e, type: 3}
       propertyPath: enemies.Array.data[2].weight
@@ -9245,7 +9253,7 @@ PrefabInstance:
     - target: {fileID: 1883014145887561916, guid: e7bdf0b1e8cebf74d9207b55aad5ea0e, type: 3}
       propertyPath: enemies.Array.data[1].encounter
       value: 
-      objectReference: {fileID: 11400000, guid: b92820d4707920d4babfb52ffe34ed4f, type: 2}
+      objectReference: {fileID: 11400000, guid: 88f60ab7f1d901c42a59b9ac3975ebee, type: 2}
     - target: {fileID: 1883014145887561916, guid: e7bdf0b1e8cebf74d9207b55aad5ea0e, type: 3}
       propertyPath: enemies.Array.data[2].encounter
       value: 
