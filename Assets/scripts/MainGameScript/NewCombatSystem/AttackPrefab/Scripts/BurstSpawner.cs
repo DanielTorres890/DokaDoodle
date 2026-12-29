@@ -67,7 +67,6 @@ public class BurstSpawner : NonDamage
                         individual.GetComponent<AttackSoundPlayer>().PlaySoundRpc(NetworkData.Instance.audioDataBase.GetId[burstInfo.individualAttackSound]);
                 }
             }
-            
 
             lifetimer -= burstInfo.interval;
             spawnedBursts += 1;
@@ -115,6 +114,6 @@ public class BurstSpawner : NonDamage
     {
         Circle,
         TargetEntities,
-        PingPong
+        PingPong,
     }
 }

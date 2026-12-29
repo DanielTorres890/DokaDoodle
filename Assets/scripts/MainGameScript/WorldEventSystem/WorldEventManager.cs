@@ -203,7 +203,7 @@ public class WorldEventManager : NetworkBehaviour, IDataPersistance
         currentCutscene = worldDatabase.GetItem[eventId].startCutscene;
         if (IsHost) { SceneChanger.Instance.loadClientScenesServerRpc(currentCutscene.cutsceneSceneName); }
     }
-    private bool AlreadyActive(WorldEventBase eventToCheck)
+    public bool AlreadyActive(WorldEventBase eventToCheck)
     {
         
         foreach (var eventWrapper in activeWorldEvents)
@@ -214,7 +214,7 @@ public class WorldEventManager : NetworkBehaviour, IDataPersistance
         return false;
     }
 
-    private bool AlreadyComplete(WorldEventBase eventToCheck)
+    public bool AlreadyComplete(WorldEventBase eventToCheck)
     {
         foreach (var completeEvent in completeWorldEvents)
         {

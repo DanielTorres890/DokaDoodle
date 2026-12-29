@@ -23,7 +23,10 @@ public class EnemyCombat : EntityStats
             base.name = EnemyInfo.enemyName;
         }
 
-       
+        if (WorldEventManager.Instance.AlreadyActive(PlayerCombatManager.Instance.BloodMoon))
+        {
+            GainStatus(PlayerCombatManager.Instance.BloodMoonBuff, this);
+        }
        
         base.loyaltyTags = new List<string>(EnemyInfo.loyaltyTags);
         ResetMyAttacks();

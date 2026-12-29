@@ -24,6 +24,11 @@ public class PlayerCombatManager : MonoBehaviour
     public float spawnRadius;//this is a weird way to get information to newcombnatmanager
 
     public int AvgLevel;
+    
+
+    //not my favorite but it is what it is
+    public WorldEventBase BloodMoon;
+    public BuffBase BloodMoonBuff;
 
     private void Awake()
     {

@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d494c051d6cc74ba5305fed44e2a67, type: 3}
+  m_Name: Ground Bones
+  m_EditorClassIdentifier: Assembly-CSharp::LineAttack
+  description: 
+  attackName: Ground Bones
+  startUp: 0.25
+  attackDuration: 0
+  endLag: 0
+  startCooldown: 0
+  cooldown: 0
+  lifespan: 5
+  energyDrain: 1
+  initialEnergyCost: 0
+  maxChargeAtkBuff: 1.2
+  maxChargeSizeBuff: 1.2
+  maxChargeSpeedBuff: 1.1
+  maxChargeDuration: 3
+  requiredPotency: 0
+  dmgPotencyEffect: 2
+  sizePotencyEffect: 2
+  stateToBe: 0
+  attackState: 4
+  chargeable: 0
+  attackPrefab: {fileID: 2566779757777240371, guid: 7b740f2aaefee08479006263a5f47be9, type: 3}
+  startUpPrefab: {fileID: 319089739322008515, guid: 5fe3d5979b8df0c479bd7118c5a31e00, type: 3}
+  weaponPrefab: {fileID: 0}
+  weaponPosition: {x: 0, y: 0, z: 0}
+  spawnFx: {fileID: 0}
+  offset: {x: 0, y: 0, z: 0}
+  ablitySize: {x: 1, y: 1, z: 1}
+  visualRoation: {x: 0, y: 0, z: 0}
+  lockRotation: 0
+  baseDamage: 0
+  multipliers:
+  - attribute: 0
+    mult: 0
+  - attribute: 1
+    mult: 0
+  - attribute: 2
+    mult: 0
+  - attribute: 3
+    mult: 0
+  - attribute: 4
+    mult: 0
+  - attribute: 5
+    mult: 0
+  - attribute: 6
+    mult: 0
+  defenseMult: []
+  antiGuardMultipliers:
+  - attribute: 0
+    mult: 1
+  - attribute: 1
+    mult: 1
+  - attribute: 2
+    mult: 1
+  - attribute: 3
+    mult: 1
+  - attribute: 4
+    mult: 1
+  - attribute: 5
+    mult: 1
+  - attribute: 6
+    mult: 1
+  startUpAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  animationSpeed: 1
+  LevelRequirements: []
+  startUpNoise: {fileID: 0}
+  attackSound: {fileID: 0}
+  onHitSound: {fileID: 0}
+  onCritSound: {fileID: 0}
+  onHitEffects: []
+  targets:
+    serializedVersion: 2
+    m_Bits: 0
+  conditions: []
+  colorByWeapon: 0
+  parentToPlayer: 0
+  attacksPerBurst: 6
+  totalBursts: 1
+  startingRotationOffset: 0
+  individualAttack: {fileID: 2566779757777240371, guid: 55db442e5785715439a89f3474e840f9, type: 3}
+  interval: 0
+  intervalRotation: 0
+  intervalIndividual: 0.2
+  attackInfo: {fileID: 11400000, guid: 41171f7fa5046c749b81a1bb21ac4a07, type: 2}
+  attackOffset: {x: 0, y: 0, z: 4}
+  distanceBetweenSpawns: 5
+  individualAttackSound: {fileID: 0}
+  parentToSpawner: 0
