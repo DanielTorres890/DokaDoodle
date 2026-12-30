@@ -1,4 +1,5 @@
 using System.Linq;
+using Unity.Netcode;
 using UnityEngine;
 
 public class TownTile : EventTIle
@@ -42,7 +43,9 @@ public class TownTile : EventTIle
 
             if (noRealEnemies)
             {
+                if(NetworkManager.Singleton.IsHost)
                 ClientChecks.Instance.NoEnemiesToFightRpc(tileId);
+
                 return;
             }
 

@@ -64,15 +64,10 @@ public class PlayerCombatManager : MonoBehaviour
 
             if(currentPlayer == players) { continue; }
 
-            if ((PlayerMoveManager.Instance.mapTiles[currentPlayer.curTileId].canFight || isRaid || currentTile.tileEnemy.Count > 0))
-            {
-
-                Debug.Log("added player " + players.name);
-                PlayerCombatManager.Instance.combatants.Add(players);
-                players.setCombatActions();
-                rumble = true;
-                encounterName = players.name;
-            }
+            PlayerCombatManager.Instance.combatants.Add(players);
+            players.setCombatActions();
+            rumble = true;
+            encounterName = players.name;
 
         }
 
@@ -95,9 +90,12 @@ public class PlayerCombatManager : MonoBehaviour
             ally.setCombatActions();
         }
 
-        if (potentialEnemies.Count == 0 || isRaid)
+        bool isTown = false;
+        if (MapTileSpecialEvents.Instance.mapTiles[currentPlayer.curMap][currentPlayer.curTileId].townId > -1) { isTown = true; }
+
+        if (potentialEnemies.Count == 0 || isRaid || isTown)
         {
-            if (!rumble || isRaid)
+            if (!rumble || isRaid || isTown)
             {
                 foreach (var enemy in PlayerCombatManager.Instance.EnemyEncounterDataBase.GetItem[encounterId].enemies)
                 {
@@ -197,7 +195,13 @@ public class PlayerCombatManager : MonoBehaviour
        foreach(var combatant in PlayerCombatManager.Instance.combatants)
        {
             if(combatant is not EnemyCombat) { continue; }
-            if(NetworkData.Instance.seenEnemies.Contains((combatant as EnemyCombat).enemyId)) { continue; }
+
+            if (WorldEventManager.Instance.AlreadyActive(PlayerCombatManager.Instance.BloodMoon))
+            {
+                (combatant as EnemyCombat).GainStatus(PlayerCombatManager.Instance.BloodMoonBuff, combatant);
+            }
+
+            if (NetworkData.Instance.seenEnemies.Contains((combatant as EnemyCombat).enemyId)) { continue; }
 
             NetworkData.Instance.seenEnemies.Add((combatant as EnemyCombat).enemyId);
 

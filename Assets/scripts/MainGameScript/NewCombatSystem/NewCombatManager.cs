@@ -973,8 +973,6 @@ public class NewCombatManager : NetworkBehaviour
         endBattleInfo.lines.Add("NEXT TIME ON DRAGON BALL Z");
         endBattleInfo.gameObject.SetActive(true);
         endBattleInfo.startDialogue();
-        NetworkData.Instance.setNextTurnNum();
-
         endBattleInfo.gameObject.GetComponentInChildren<Button>().Select();
     }
     public void RightSpec(InputAction.CallbackContext action)

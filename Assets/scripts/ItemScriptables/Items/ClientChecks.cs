@@ -247,6 +247,8 @@ public class ClientChecks : NetworkBehaviour
         foreach (var ally in curTile.partyMembers)
         {
             if (ally.allyOwner == NetworkData.Instance.GetCurrentPlayer().playerNumber || !PlayerMoveManager.Instance.mapTiles[NetworkData.Instance.players[NetworkData.Instance.currentPlayer].curTileId].canFight) { continue; }
+            if (ally.isDead) { continue; }
+            if (ally.boardMovementState == PlayerFollowingStates.KnockedOut) { continue; }
             potentialCombatants.Add(ally);
         }
 
@@ -738,7 +740,7 @@ public class ClientChecks : NetworkBehaviour
         }
         else if (IsServer && NetworkData.Instance.players[NetworkData.Instance.currentPlayer].isDead) {  PlayerMoveManager.Instance.NextTurnRpc(); }
 
-        else if (IsServer) { PlayerMoveManager.Instance.mapTiles[NetworkData.Instance.players[NetworkData.Instance.currentPlayer].curTileId].TileEvent(); }
+        else { PlayerMoveManager.Instance.mapTiles[NetworkData.Instance.players[NetworkData.Instance.currentPlayer].curTileId].TileEvent(); }
             
 
     }

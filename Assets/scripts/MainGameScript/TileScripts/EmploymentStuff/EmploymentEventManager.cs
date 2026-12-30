@@ -436,7 +436,7 @@ public class EmploymentEventManager : NetworkBehaviour
         maxAllyDisplay.text = NetworkData.Instance.GetCurrentPlayer().partyMembers.Count.ToString() + "/" + (NetworkData.Instance.GetCurrentPlayer().maxPartyMembers).ToString();
         if(NetworkData.Instance.GetCurrentPlayer().partyMembers.Count >= NetworkData.Instance.GetCurrentPlayer().maxPartyMembers)
         {
-            maxAllyDisplay.text = "<color=red>" + NetworkData.Instance.GetCurrentPlayer().partyMembers.Count.ToString() + "/" + (NetworkData.Instance.GetCurrentPlayer().ownedTowns.Count + 1).ToString() + "</color>";
+            maxAllyDisplay.text = "<color=red>" + NetworkData.Instance.GetCurrentPlayer().partyMembers.Count.ToString() + "/" + (NetworkData.Instance.GetCurrentPlayer().maxPartyMembers).ToString() + "</color>";
         }
     }
 }

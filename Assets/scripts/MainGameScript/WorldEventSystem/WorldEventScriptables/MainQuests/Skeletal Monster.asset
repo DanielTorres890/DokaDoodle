@@ -14,20 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ActivateText:
   - This is the graveyard of Haunting Hacienda
-  - You'll have to defeat (not ready yet) to gain the peoples trust
-  DeactivateText: Monster Down!
-  eventDisplay: {fileID: 3928857265496066340, guid: 6d95cb6636a16e9498305c503044376d, type: 3}
-  eventIcon: {fileID: 21300000, guid: a0d7b7ae05e6da54daa982984be42484, type: 3}
-  eventToolTip: Defeat malding mole at <color=blue>Malding Cave</color>, East of
-    the castle. He's pretty strong though (you can check how strong an enemy is by
-    checking the map and pressing the inspect key "i")
+  - You'll have to defeat this BEAST to gain the peoples trust
+  DeactivateText: 'BONEY BEAVER DOWN!
+
+    <color=blue>Max Party Members Increased</color>'
+  eventDisplay: {fileID: 763471899, guid: 5d051deecf47e1b43a05bcb7a59116b4, type: 3}
+  eventIcon: {fileID: 21300000, guid: cafb59119d73d5a4d84f903591140d89, type: 3}
+  eventToolTip: Defeat Boney Beaver at <color=blue>Haunting Hacienda</color>, North
+    of the castle. He's very strong though so watch out
   startCutscene: {fileID: 0}
   finishCutscene: {fileID: 0}
   MainQuestCondition: {fileID: 11400000, guid: 6fc430d1cb0074f4aad4bb848060ba8e, type: 2}
-  performOnComplete: []
+  performOnComplete:
+  - {fileID: 11400000, guid: ad3271de97a54784a9b44ef1d5336934, type: 2}
   cameraPos: {x: 120, y: 15, z: -20}
   panDuration: 2
-  enemy: {fileID: 11400000, guid: 8d1d96c3d3f7e6b45a983ce904ecd6ff, type: 2}
-  mapToSpawn: 2
-  tileIdToSpawn: 14
-  fameToAward: 100
+  enemy: {fileID: 11400000, guid: b6eb00fc08a7e3f488c6c452c930cef6, type: 2}
+  mapToSpawn: 1
+  tileIdToSpawn: 68
+  fameToAward: 200

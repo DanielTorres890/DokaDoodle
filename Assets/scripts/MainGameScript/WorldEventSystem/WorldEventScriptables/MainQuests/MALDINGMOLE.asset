@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ActivateText:
   - You hear rumbling in the earth...
-  DeactivateText: MALDING MOLE DOWN !!!!
+  DeactivateText: "MALDING MOLE DOWN !!!! \n<color=blue>Max Party Members Increased</color> "
   eventDisplay: {fileID: 3928857265496066340, guid: 6d95cb6636a16e9498305c503044376d, type: 3}
   eventIcon: {fileID: 21300000, guid: a0d7b7ae05e6da54daa982984be42484, type: 3}
   eventToolTip: Defeat malding mole at <color=blue>Malding Cave</color>, East of
@@ -25,6 +25,7 @@ MonoBehaviour:
   MainQuestCondition: {fileID: 11400000, guid: 38aed0e863acf274a8c2e357216e5925, type: 2}
   performOnComplete:
   - {fileID: 11400000, guid: 3c9dcdab03ab7dd4c9d6b87c8b1375dd, type: 2}
+  - {fileID: 11400000, guid: ad3271de97a54784a9b44ef1d5336934, type: 2}
   cameraPos: {x: -60, y: 20, z: -40}
   panDuration: 2
   enemy: {fileID: 11400000, guid: 8d1d96c3d3f7e6b45a983ce904ecd6ff, type: 2}

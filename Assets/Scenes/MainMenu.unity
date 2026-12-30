@@ -5709,6 +5709,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 58af29bb9363f034591c0c9171d438d3, type: 2}
   - {fileID: 11400000, guid: d367d73bc23f13f4581cd6575dddeb42, type: 2}
   - {fileID: 11400000, guid: 81befc072f3d5134d965fc0e1c909e31, type: 2}
+  - {fileID: 11400000, guid: 5da19d0593252b44391c9ac16dae8410, type: 2}
   eventsToActivate: []
   activeWorldEvents: []
   eventsToDeactivate: []
@@ -7048,7 +7049,7 @@ MonoBehaviour:
   spawnRadius: 0
   AvgLevel: 0
   BloodMoon: {fileID: 11400000, guid: 7a7116411b432b445ad088dd00e2c9fe, type: 2}
-  BloodMoonBuff: {fileID: 11400000, guid: e46477106bd5be54e80714eb8739c08c, type: 2}
+  BloodMoonBuff: {fileID: 11400000, guid: 01c2fa7ce9eb4064081f206622453977, type: 2}
 --- !u!4 &674227508
 Transform:
   m_ObjectHideFlags: 0
@@ -10808,6 +10809,22 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -5332021210995007951, guid: 49e117bfa28bb4346b29bebe9e70ccd7, type: 3}
+    - target: {fileID: 8028851037971334161, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8028851037971334161, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8028851037971334161, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8028851037971334161, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8028851037971334161, guid: 82231b2f4a3793b4e829f1f9a2231a4a, type: 3}
       propertyPath: m_SortingLayer
       value: 0

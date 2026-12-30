@@ -41,7 +41,7 @@ public abstract class PlayerClassBase : ScriptableObject
     public virtual void ClassAction(playerData player, int randomNum)
     {
         player.playerInfo[PlayerInfo.classCd] = ClassActionCD;
-        if (NetworkData.Instance.IsHost) { ClientChecks.Instance.CompleteClassAbilityRpc(); }
+        if (NetworkData.Instance.IsAllowed()) { ClientChecks.Instance.CompleteClassAbilityRpc(); }
     }
     public virtual bool UnlockCondition(playerData player) { return true; }
 

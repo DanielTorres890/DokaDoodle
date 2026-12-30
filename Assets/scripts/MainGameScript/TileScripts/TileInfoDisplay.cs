@@ -34,6 +34,7 @@ public class TileInfoDisplay : MonoBehaviour
         for(int i = spawnedChildren.Count - 1 ; i >= 0; i--)
         {
             Destroy(spawnedChildren[i]);
+            spawnedChildren.RemoveAt(i);
         }
         var thisTile = MapTileSpecialEvents.Instance.mapTiles[PlayerMoveManager.Instance.mapNumber][lookedAtTile.tileId];
 
@@ -49,6 +50,7 @@ public class TileInfoDisplay : MonoBehaviour
 
 
             var baseEnemyAttributes = thisTile.tileEnemy[i].stats;
+            thisTile.tileEnemy[i].PostStatusStatCalc();
             var enemyAttributes = thisTile.tileEnemy[i].postStatusStats;
             
             //i could probably figture out some loop with ordered attributes but it aint worth it to me personally

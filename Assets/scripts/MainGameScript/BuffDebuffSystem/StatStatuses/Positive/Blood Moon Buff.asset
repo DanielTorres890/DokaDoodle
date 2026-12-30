@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcb569ca7c8d1084cb6c6ee6d9f1a173, type: 3}
+  m_Name: Blood Moon Buff
+  m_EditorClassIdentifier: 
+  duration: 9999
+  progressInCombat: 0
+  combatOnly: 1
+  stackable: 0
+  removeOnDeath: 1
+  buffFx: {fileID: 5232324863387366882, guid: e6b98b72cd87f4b4cbacca5510db9a95, type: 3}
+  displayIcon: {fileID: 21300000, guid: 5ebc10ef8aa3804488b5754bf629bbed, type: 3}
+  buffDescription: Proof of being blessed by the blood moon
+  stats:
+  - attribute: 6
+    value: 50
+  - attribute: 5
+    value: 50
+  - attribute: 4
+    value: 50
+  - attribute: 3
+    value: 50
+  - attribute: 2
+    value: 50
+  - attribute: 1
+    value: 50
+  - attribute: 0
+    value: 50
