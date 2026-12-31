@@ -849,4 +849,10 @@ public class NetworkData : NetworkBehaviour, IDataPersistance
 
         return hasHealing;
     }
+
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Everyone)]
+    public void TeleportPlayerRpc(int playerNumber, int mapId, int tileId)
+    {
+        NetworkData.Instance.players[playerNumber].TeleportPlayer(mapId, tileId);
+    }
 }

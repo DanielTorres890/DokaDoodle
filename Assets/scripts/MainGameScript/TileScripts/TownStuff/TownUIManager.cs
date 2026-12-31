@@ -406,7 +406,7 @@ public class TownUIManager : NetworkBehaviour
     private IEnumerator WaitBeforeMove()
     {
         yield return new WaitForSeconds(3);
-
+        if(IsHost)
         SceneChanger.Instance.loadClientScenesServerRpc(curTownTile.battleArea);
     }
 }

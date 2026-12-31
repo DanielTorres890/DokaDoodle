@@ -464,7 +464,8 @@ public class PlayerMoveManager : NetworkBehaviour
         NetworkData.Instance.setNextTurnNum();
         if (IsHost)
         {
-            SceneChanger.Instance.loadClientScenesServerRpc("MainGameUI");
+            Tween.Delay(.05f, delegate { SceneChanger.Instance.loadClientScenesServerRpc("MainGameUI"); });
+            
         }
 
 

@@ -734,13 +734,14 @@ public class ClientChecks : NetworkBehaviour
 
             yield return null;
         }
+        Debug.Log("We all step here ");
         if (MapTileSpecialEvents.Instance.mapTiles[PlayerMoveManager.Instance.mapNumber][NetworkData.Instance.players[NetworkData.Instance.currentPlayer].curTileId].trapIds.Count > 0) 
         {
             StartCoroutine(TrapActivates());
         }
-        else if (IsServer && NetworkData.Instance.players[NetworkData.Instance.currentPlayer].isDead) {  PlayerMoveManager.Instance.NextTurnRpc(); }
+        else if ( NetworkData.Instance.players[NetworkData.Instance.currentPlayer].isDead) { if(IsServer) PlayerMoveManager.Instance.NextTurnRpc(); }
 
-        else { PlayerMoveManager.Instance.mapTiles[NetworkData.Instance.players[NetworkData.Instance.currentPlayer].curTileId].TileEvent(); }
+        else { Debug.Log("But did we all step here? " + PlayerMoveManager.Instance.mapTiles[NetworkData.Instance.players[NetworkData.Instance.currentPlayer].curTileId].name); PlayerMoveManager.Instance.mapTiles[NetworkData.Instance.players[NetworkData.Instance.currentPlayer].curTileId].TileEvent(); }
             
 
     }

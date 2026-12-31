@@ -18,6 +18,7 @@ MonoBehaviour:
   startUp: 0.5
   attackDuration: 0
   endLag: 0
+  startCooldown: 0
   cooldown: 10
   lifespan: 999
   energyDrain: 1
@@ -30,6 +31,7 @@ MonoBehaviour:
   dmgPotencyEffect: 2
   sizePotencyEffect: 2
   stateToBe: 0
+  attackState: 4
   chargeable: 0
   attackPrefab: {fileID: 2566779757777240371, guid: 3b6d69309497f8e48834d054d64f3663, type: 3}
   startUpPrefab: {fileID: 319089739322008515, guid: a1ba402a4fe4fb340ac61523e8e8f7b0, type: 3}
@@ -39,11 +41,14 @@ MonoBehaviour:
   offset: {x: 0, y: 0, z: 0}
   ablitySize: {x: 1, y: 1, z: 1}
   visualRoation: {x: 0, y: 0, z: 0}
+  lockRotation: 0
   baseDamage: 10
   multipliers:
   - attribute: 6
-    mult: 1
-  defenseMult: []
+    mult: 0.25
+  defenseMult:
+  - attribute: 3
+    mult: 0.5
   antiGuardMultipliers:
   - attribute: 0
     mult: 1
@@ -63,13 +68,17 @@ MonoBehaviour:
   attackAnimation: {fileID: 7400000, guid: e80fbb1f332456f4abf4cf2a144dba05, type: 2}
   animationSpeed: 1
   LevelRequirements: []
+  startUpNoise: {fileID: 0}
   attackSound: {fileID: 0}
   onHitSound: {fileID: 0}
+  onCritSound: {fileID: 0}
   onHitEffects:
   - {fileID: 11400000, guid: e6700f8146cdd534283e4bcd04d4f29b, type: 2}
   targets:
     serializedVersion: 2
     m_Bits: 0
   conditions: []
+  colorByWeapon: 0
+  parentToPlayer: 0
   speed: 1
   pierceCount: 0

@@ -93,9 +93,9 @@ public class PlayerCombatManager : MonoBehaviour
         bool isTown = false;
         if (MapTileSpecialEvents.Instance.mapTiles[currentPlayer.curMap][currentPlayer.curTileId].townId > -1) { isTown = true; }
 
-        if (potentialEnemies.Count == 0 || isRaid || isTown)
+        if (potentialEnemies.Count == 0 || isRaid || (isTown && currentTile.tileEnemy.Count <= 0))
         {
-            if (!rumble || isRaid || isTown)
+            if (!rumble || isRaid || (isTown && currentTile.tileEnemy.Count <= 0))
             {
                 foreach (var enemy in PlayerCombatManager.Instance.EnemyEncounterDataBase.GetItem[encounterId].enemies)
                 {
