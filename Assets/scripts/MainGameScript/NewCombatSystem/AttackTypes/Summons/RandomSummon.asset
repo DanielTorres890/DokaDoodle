@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d8c99524457f914da56c42c67b3a792, type: 3}
+  m_Name: RandomSummon
+  m_EditorClassIdentifier: Assembly-CSharp::RandomSummon
+  description: Summons a random Brungle to your aid
+  attackName: Summon Brungle
+  startUp: 1
+  attackDuration: 0
+  endLag: 0.2
+  startCooldown: 0
+  cooldown: 0
+  lifespan: 15
+  energyDrain: 1
+  initialEnergyCost: 0
+  maxChargeAtkBuff: 1.2
+  maxChargeSizeBuff: 1.2
+  maxChargeSpeedBuff: 1.1
+  maxChargeDuration: 3
+  requiredPotency: 0
+  dmgPotencyEffect: 2
+  sizePotencyEffect: 2
+  stateToBe: 0
+  attackState: 4
+  chargeable: 0
+  attackPrefab: {fileID: 1804880954259114146, guid: 0666a9c03fac37c46a8cee9f3b06cf1b, type: 3}
+  startUpPrefab: {fileID: 319089739322008515, guid: 5fe3d5979b8df0c479bd7118c5a31e00, type: 3}
+  weaponPrefab: {fileID: 0}
+  weaponPosition: {x: 0, y: 0, z: 0}
+  spawnFx: {fileID: 0}
+  offset: {x: 0, y: 0, z: 0}
+  ablitySize: {x: 0.8, y: 0.8, z: 1}
+  visualRoation: {x: 0, y: 0, z: 0}
+  lockRotation: 0
+  baseDamage: 0
+  multipliers:
+  - attribute: 0
+    mult: 0
+  - attribute: 1
+    mult: 0
+  - attribute: 2
+    mult: 0
+  - attribute: 3
+    mult: 0
+  - attribute: 4
+    mult: 0
+  - attribute: 5
+    mult: 0
+  - attribute: 6
+    mult: 0
+  defenseMult: []
+  antiGuardMultipliers:
+  - attribute: 0
+    mult: 1
+  - attribute: 1
+    mult: 1
+  - attribute: 2
+    mult: 1
+  - attribute: 3
+    mult: 1
+  - attribute: 4
+    mult: 1
+  - attribute: 5
+    mult: 1
+  - attribute: 6
+    mult: 1
+  startUpAnimation: {fileID: 7400000, guid: 602941fcae800f440a205e0dcb1c2ab9, type: 2}
+  attackAnimation: {fileID: 7400000, guid: 601848516adb0e24b9a25624628b3853, type: 2}
+  animationSpeed: 1
+  LevelRequirements: []
+  startUpNoise: {fileID: 0}
+  attackSound: {fileID: 0}
+  onHitSound: {fileID: 0}
+  onCritSound: {fileID: 0}
+  onHitEffects: []
+  targets:
+    serializedVersion: 2
+    m_Bits: 0
+  conditions: []
+  colorByWeapon: 0
+  parentToPlayer: 0
+  summonSO: {fileID: 0}
+  possibleSummons:
+  - {fileID: 11400000, guid: 46447445cb16d584fa46980745d7dad0, type: 2}
+  - {fileID: 11400000, guid: 9476068fec41bb04a860415b9f0dce5f, type: 2}
+  - {fileID: 11400000, guid: b89470eb8f629e348b40846fe7bf5ecd, type: 2}
+  summonFabs:
+  - {fileID: 1804880954259114146, guid: 0666a9c03fac37c46a8cee9f3b06cf1b, type: 3}
+  - {fileID: 1804880954259114146, guid: 5f77f301fd86bfc46adfd3c5c3f8f9bb, type: 3}
+  - {fileID: 1804880954259114146, guid: 1f89d5c3072280745af2cfb7db6d6874, type: 3}
+  weights: 14000000140000000a000000

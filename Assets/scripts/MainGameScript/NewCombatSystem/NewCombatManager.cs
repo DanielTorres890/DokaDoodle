@@ -375,7 +375,7 @@ public class NewCombatManager : NetworkBehaviour
                 float exponentialFactor = 0.5f;
                 foreach(var enemy in NewCombatManager.instance.allCombatants)
                 {
-                    if(enemy.stats is EnemyCombat) { enemyCombatCount++; }
+                    if(enemy.stats is EnemyCombat && !enemy.TryGetComponent(out SummonDespawn amSummon)) { enemyCombatCount++; }
                 }
 
                 
@@ -648,6 +648,7 @@ public class NewCombatManager : NetworkBehaviour
                 if(member.allyOwner != player.playerNumber) { continue; }
                 myPartyMemberCount += 1;
             }
+            Debug.Log("What was you? " + myPartyMemberCount);
             int totalXpToGain = Mathf.CeilToInt(cache.xpOnTile * (1 + ((float)myPartyMemberCount / (myPartyMemberCount + 1))   ));
             
             foreach (var partyMember in cache.partyMembers)

@@ -18,21 +18,22 @@ MonoBehaviour:
   description: '(EQUIPMENT)
 
     A staff of questionably magical power that''s a
-    gift from the Bungas who recognize the holder as their savior. Most bungas won''t
-    attack you while you hold it
+    gift from the Brungles who recognize the holder as their savior. Most brungles
+    won''t attack you while you hold it
 
-    GIVES MAG: 7, (ABILITY) Summon Bunga'
-  useText: You equip the staff, it feels.... bungaly
-  itemName: Bunga Staff
+    GIVES MAG: 7, (ABILITY) Summon Brungle'
+  useText: You equip the staff, it feels.... brungley
+  itemName: Brungle Staff
   buffs:
   - attribute: 4
     value: 7
   battleItem: 0
+  inCombatAttack: {fileID: 0}
   overworldItem: 1
   useClip: {fileID: 0}
   interrupt: 0
   attack:
-  - {fileID: 11400000, guid: cd872b4baf811dc46976b6df02e67835, type: 2}
+  - {fileID: 11400000, guid: 511f759660da2e34a9dafaf03d5ee6f4, type: 2}
   skillRequirements: []
   inHandSprite: {fileID: 7927588108537857148, guid: 5744315ca9ec23a4ead1b287cb241193, type: 3}
   onEquipBuffs:

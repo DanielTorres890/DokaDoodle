@@ -3,6 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New Attack Object", menuName = "Abilities/NonDamage/Summon")]
 public class BaseSummon : AttackBase
 {
+    [Header("Summon Stuff")]
     public EnemyBase summonSO;
 
     public override GameObject WeaponEffect(GameObject caster)

@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ae98cf5b6728964ab395e75de68d948, type: 3}
   m_Name: Bunga Summon
   m_EditorClassIdentifier: 
-  description: Summons a bunga to fight for you. Despawns after 15 secs or on defeat
-  attackName: Summon Bunga
+  description: Summons a Brungle to fight for you. Despawns after 15 secs or on defeat
+  attackName: Summon Brungle
   startUp: 1
   attackDuration: 0
   endLag: 0.2
   startCooldown: 0
-  cooldown: 20
+  cooldown: 0
   lifespan: 15
   energyDrain: 1
   initialEnergyCost: 0
@@ -30,8 +30,9 @@ MonoBehaviour:
   dmgPotencyEffect: 2
   sizePotencyEffect: 2
   stateToBe: 0
+  attackState: 4
   chargeable: 0
-  attackPrefab: {fileID: 1804880954259114146, guid: aee79a3dde08af746bcbd154dc5f690b, type: 3}
+  attackPrefab: {fileID: 1804880954259114146, guid: 0666a9c03fac37c46a8cee9f3b06cf1b, type: 3}
   startUpPrefab: {fileID: 319089739322008515, guid: a1ba402a4fe4fb340ac61523e8e8f7b0, type: 3}
   weaponPrefab: {fileID: 0}
   weaponPosition: {x: 0, y: 0, z: 0}
@@ -39,6 +40,7 @@ MonoBehaviour:
   offset: {x: 0, y: 0, z: 0}
   ablitySize: {x: 0.8, y: 0.8, z: 0.8}
   visualRoation: {x: 0, y: 0, z: 0}
+  lockRotation: 0
   baseDamage: 0
   multipliers:
   - attribute: 0
@@ -78,10 +80,12 @@ MonoBehaviour:
   startUpNoise: {fileID: 0}
   attackSound: {fileID: 0}
   onHitSound: {fileID: 0}
+  onCritSound: {fileID: 0}
   onHitEffects: []
   targets:
     serializedVersion: 2
     m_Bits: 0
   conditions: []
   colorByWeapon: 0
+  parentToPlayer: 0
   summonSO: {fileID: 11400000, guid: 46447445cb16d584fa46980745d7dad0, type: 2}

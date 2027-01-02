@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c70905539cf5dbf419736cae7168ff11, type: 3}
   m_Name: Sword Draw
   m_EditorClassIdentifier: 
-  description: 
+  description: Performs an attack that dashes forward cutting anything you pass through
+    dealing light damage
   attackName: Sword Draw
   startUp: 0.4
   attackDuration: 0.2
@@ -30,6 +31,7 @@ MonoBehaviour:
   dmgPotencyEffect: 2
   sizePotencyEffect: 2
   stateToBe: 0
+  attackState: 4
   chargeable: 1
   attackPrefab: {fileID: 2566779757777240371, guid: 11e466750e8adef42bf9c4938d0ce96a, type: 3}
   startUpPrefab: {fileID: 319089739322008515, guid: 5fe3d5979b8df0c479bd7118c5a31e00, type: 3}
