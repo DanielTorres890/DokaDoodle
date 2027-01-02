@@ -24,7 +24,7 @@ public class DisplayCombatContributions : MonoBehaviour
         foreach(var combatant in NewCombatManager.instance.allCombatants)
         {
             if(combatant == null) continue;
-
+            if(combatant.gameObject.TryGetComponent(out SummonDespawn amsummon)) { continue; }
             GameObject combatantInfo = Instantiate(infoPrefab,transform);
             TextMeshProUGUI nameText = combatantInfo.transform.GetChild(1).GetComponent<TextMeshProUGUI>();
             TextMeshProUGUI damageDealtText = combatantInfo.transform.GetChild(2).GetComponent<TextMeshProUGUI>();
